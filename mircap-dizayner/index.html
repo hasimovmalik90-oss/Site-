@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MIRCAP XIII · для дизайнера</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="../mircap/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Cinzel;src:url(../mircap/fonts/cinzel.ttf);font-display:swap}
+:root{--bg:#070707;--fg:#ece7df;--soft:#d6cfc4;--mute:#9e968b;--line:#1f1c1a;--wine:#a8434f;--gold:#d9b4aa;--pad:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:Montserrat,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1040px;margin:0 auto;padding:0 var(--pad)}
+.brand{font-family:Cinzel,serif;letter-spacing:.14em}
+.k{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.h{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(34px,7vw,58px);line-height:1.08;text-wrap:balance}
+.h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.12;margin-bottom:22px;text-wrap:balance}
+.p{color:var(--soft);text-wrap:pretty}
+header{padding:56px 0 32px}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.dl{display:grid;gap:12px;margin-top:26px}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px;padding:12px 24px;border-radius:16px;border:1px solid rgba(214,190,160,.45);background:rgba(255,255,255,.03);color:var(--fg);text-decoration:none;transition:border-color .3s,background .3s}
+.btn:hover{border-color:rgba(214,190,160,.9);background:rgba(255,255,255,.06)}
+.btn b{font-weight:500}.btn span{color:var(--mute);font-size:14px;white-space:nowrap}
+ol.fix{list-style:none;counter-reset:n}
+ol.fix li{counter-increment:n;position:relative;padding:18px 0 18px 54px;border-top:1px solid var(--line)}
+ol.fix li:before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:18px;font-size:13px;letter-spacing:.2em;color:var(--wine)}
+ol.fix b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:23px;line-height:1.2;margin-bottom:6px}
+.q{display:block;margin-top:8px;padding:12px 16px;border-left:2px solid var(--wine);background:#0d0c0b;color:var(--fg);font-size:15px}
+.ok{color:var(--mute);margin-top:18px}
+.g{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+.g figure{background:#0e0e0d;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.g img{display:block;width:100%;height:auto}
+.g figcaption{padding:10px 12px;font-size:13px;color:var(--soft);line-height:1.4}
+.g.l3{grid-template-columns:repeat(2,1fr)}
+.wide{grid-column:1/-1}
+code{font-family:inherit;color:var(--gold)}
+footer{padding:40px 0 60px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+@media (min-width:760px){:root{--pad:40px}.g.l3{grid-template-columns:repeat(4,1fr)}.dl{grid-template-columns:1fr 1fr 1fr}.btn{flex-direction:column;align-items:flex-start;justify-content:center}}
+</style></head><body>
+
+<header><div class="wrap">
+ <div class="k">Для дизайнера</div>
+ <div class="h"><span class="brand">MIRCAP XIII</span><br>Правки к макету и исходники</div>
+ <p class="p" style="margin-top:18px;max-width:700px">Спасибо за макет «паста.pdf». Камень, спартанец и строки STRONG HOLD, MATTE FINISH, EASY TO WASH OUT оставляем. Ниже правки и все исходники для работы.</p>
+ <div class="dl">
+  <a class="btn" href="files/MIRCAP-1_spartanec-i-kamen.zip" download><b>Спартанец и камень</b><span>ZIP · 36 МБ</span></a>
+  <a class="btn" href="files/MIRCAP-2_logotipy-shrifty-cveta.zip" download><b>Логотипы, шрифты, цвета</b><span>ZIP · 17 МБ</span></a>
+  <a class="btn" href="files/MIRCAP-3_nasha-banka.zip" download><b>Наша банка (ориентир)</b><span>ZIP · 27 МБ</span></a>
+ </div>
+</div></header>
+
+<section><div class="wrap">
+ <div class="h2">Правки</div>
+ <ol class="fix">
+  <li><b>Название продукта</b>Вместо «Крем для укладки волос» везде, на этикетке и крышке: «Матовая паста для укладки волос». На лицевой стороне по-английски: STYLING PASTE. Сейчас в тексте одновременно «крем» и «текстура пасты».</li>
+  <li><b>Объём</b>В макете 100 g, во всех материалах бренда 95 мл. Сверить с заводом и поставить одно значение. Писать по-русски: «г» или «мл», не «g».</li>
+  <li><b>Описание</b>Убрать «инновационную формулу с кератиновыми комплексами» и «питание и защиту»: кератина в составе нет. Текст вместо него:<span class="q">Матовая паста с сильной фиксацией. Держит форму весь день, не утяжеляет волосы и не даёт грязного эффекта. Легко смывается обычным шампунем. Аромат: итальянская кожа.</span></li>
+  <li><b>Способ применения</b>Заменить на:<span class="q">Дайте вымытым волосам подсохнуть 10–15 минут. Разотрите немного пасты в ладонях до прозрачности. Распределите по всем волосам и задайте направление и текстуру. Для локонов наносите на влажные волосы.</span></li>
+  <li><b>Подпись на крышке</b>«КОСМЕТИКА ДЛЯ МУЖЧИН» заменить на MEN’S COSMETICS, как на сайте и в презентации.</li>
+  <li><b>Цвет золота</b>В макете тёплое оранжевое золото, у бренда розовое. Коды и градиент в разделе «Цвета» ниже и в архиве.</li>
+  <li><b>Шрифт названия</b>Сейчас MIRCAP XIII набрано Optima. Логотип на согласовании у основателя. После выбора ставим готовый файл логотипа, а не набираем название. Шрифт логотипа Cinzel, подписи Montserrat Medium.</li>
+  <li><b>QR-код и строка про барбера</b>Вернуть на заднюю сторону QR на сайт и строку:<span class="q">Crafted by a barber. 3 years, 38 attempts.</span>Фразу «Perfected over two years» с нашего рендера не брать: на самом деле три года.</li>
+  <li><b>Аромат</b>Указать отдельной строкой: «Аромат: итальянская кожа».</li>
+  <li><b>Состав</b>«copernicia cerifera» написать с заглавных: Copernicia Cerifera.</li>
+  <li><b>Крышка</b>В PDF две крышки. Нужен один финальный вариант с учётом пунктов 1, 2 и 5.</li>
+ </ol>
+ <p class="ok">Данные завода оставляем как в макете: состав, изготовитель, хранение, срок 24 месяца, ЕАС, штрихкод.</p>
+</div></section>
+
+<section><div class="wrap">
+ <div class="h2">Спартанец и камень</div>
+ <div class="g">
+  <figure><img src="img/spartan.webp" alt="" loading="lazy"><figcaption>Спартанец без фона · PNG 3634×3392 с прозрачностью</figcaption></figure>
+  <figure><img src="img/spartan_stone.webp" alt="" loading="lazy"><figcaption>Спартанец на камне для крышки · 5548×3392</figcaption></figure>
+  <figure class="wide"><img src="img/stone.webp" alt="" loading="lazy"><figcaption>Камень · 2592×1536, плюс фактура с нашей крышки в архиве</figcaption></figure>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="h2">Логотипы</div>
+ <p class="p" style="margin-bottom:20px">Варианты на согласовании. В архиве каждый в SVG и PNG, на камне и на прозрачном фоне.</p>
+ <div class="g l3">
+  <figure><img src="img/logo_fc50d1.webp" alt="" loading="lazy"><figcaption>1 · надпись разрядкой</figcaption></figure>
+  <figure><img src="img/logo_09e799.webp" alt="" loading="lazy"><figcaption>2 · монограмма</figcaption></figure>
+  <figure><img src="img/logo_87b118.webp" alt="" loading="lazy"><figcaption>4 · XIII в венке</figcaption></figure>
+  <figure><img src="img/logo_cee2dc.webp" alt="" loading="lazy"><figcaption>монограмма в венке</figcaption></figure>
+  <figure><img src="img/logo_ef1c23.webp" alt="" loading="lazy"><figcaption>1+4 · вертикальный</figcaption></figure>
+  <figure><img src="img/logo_31c710.webp" alt="" loading="lazy"><figcaption>1+4 · горизонтальный</figcaption></figure>
+  <figure><img src="img/logo_fc6e7f.webp" alt="" loading="lazy"><figcaption>1+4 · с веточками</figcaption></figure>
+  <figure><img src="img/logo_6ce61f.webp" alt="" loading="lazy"><figcaption>горизонтальный в кольце</figcaption></figure>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="h2">Цвета</div>
+ <img src="img/palette.webp" alt="" style="display:block;width:100%;border-radius:10px">
+ <p class="p" style="margin-top:18px">Розовое золото, градиент сверху вниз: <code>#F3E2DC</code> 0% · <code>#D9B4AA</code> 42% · <code>#A9786C</code> 64% · <code>#E6C9C0</code> 82% · <code>#B98A7E</code> 100%.<br>Бордовый металл: <code>#3A0B10</code> · <code>#9C3A46</code> · <code>#5A1820</code> · <code>#C2525F</code>.<br>Фон: графит <code>#070707</code>, тёмно-зелёный <code>#16352B</code>.</p>
+</div></section>
+
+<section><div class="wrap">
+ <div class="h2">Наша банка, как ориентир</div>
+ <div class="g">
+  <figure><img src="img/jar.webp" alt="" loading="lazy"><figcaption>Рендер банки</figcaption></figure>
+  <figure><img src="img/label.webp" alt="" loading="lazy"><figcaption>Развёртка этикетки · 8192 px в архиве</figcaption></figure>
+ </div>
+</div></section>
+
+<footer><div class="wrap"><span class="brand">MIRCAP XIII</span> · Men’s cosmetics</div></footer>
+</body></html>
