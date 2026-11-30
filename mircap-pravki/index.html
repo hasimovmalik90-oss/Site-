@@ -1,0 +1,180 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MIRCAP XIII · правки к макету</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#09090A">
+<link rel="icon" href="../mircap/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090A;--card:#131315;--card2:#17171A;--line:rgba(255,255,255,.06);--edge:rgba(201,183,155,.16);--text:#E8E4DE;--mute:#9E988E;--dim:#6A645B;--accent:#C9B79B;--glow:rgba(201,183,155,.18);--wine:#B05A64}
+*{box-sizing:border-box;margin:0;padding:0;hyphens:none;-webkit-hyphens:none;word-break:normal;overflow-wrap:normal}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+html,body{overflow-x:clip;width:100%;max-width:100%}
+body{background:var(--bg);color:var(--text);font-family:Mulish,system-ui,sans-serif;font-weight:300;font-size:15px;line-height:1.6;position:relative}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 70% 40% at 50% -5%,rgba(201,183,155,.13),transparent 70%),radial-gradient(ellipse 50% 35% at 100% 45%,rgba(201,183,155,.05),transparent 70%),radial-gradient(ellipse 50% 35% at 0% 80%,rgba(201,183,155,.05),transparent 70%)}
+main,nav{position:relative;z-index:1}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:400;color:#F2EEE8;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:300;text-shadow:0 0 40px rgba(201,183,155,.25)}
+h2{font-size:clamp(28px,3.8vw,38px)}
+h3{font-size:clamp(21px,2.4vw,25px);margin-bottom:14px}
+p{text-wrap:pretty}
+.tabs{position:sticky;top:0;z-index:50;background:rgba(9,9,10,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:22px;height:52px;align-items:stretch;overflow-x:auto;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs a{display:flex;align-items:center;color:var(--mute);text-decoration:none;font-size:13px;letter-spacing:.06em;border-bottom:2px solid transparent;transition:color .3s,border-color .3s;white-space:nowrap}
+.tabs a.on{color:#F2EEE8;font-weight:500;border-color:var(--accent)}
+.hero{text-align:center;padding:48px 0 20px}
+.hero-card{position:relative;overflow:hidden;padding:50px 24px 36px;border-radius:24px;border:1px solid var(--edge);background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(201,183,155,.10),transparent 70%),linear-gradient(180deg,var(--card2),var(--card));box-shadow:0 0 80px -20px rgba(201,183,155,.25),inset 0 1px 0 rgba(255,255,255,.04)}
+.top{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:20px}
+.brand{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,3vw,28px);color:var(--accent);margin-bottom:10px;text-shadow:0 0 30px rgba(201,183,155,.35)}
+.hero p.lead{max-width:600px;margin:18px auto 0;color:var(--mute);font-size:14.5px}
+.hstats{display:flex;justify-content:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hstats div{min-width:92px;padding:14px 16px;border:1px solid var(--edge);border-radius:16px;background:rgba(201,183,155,.04)}
+.hstats b{display:block;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:34px;line-height:1;color:#F4F0EA;text-shadow:0 0 24px rgba(201,183,155,.4)}
+.hstats span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+section{padding:40px 0}
+.eyebrow{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;padding:6px 12px;border:1px solid var(--edge);border-radius:30px;background:rgba(201,183,155,.05);box-shadow:0 0 18px -4px var(--glow)}
+.shead{margin-bottom:22px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--edge);border-radius:18px;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 18px 50px -28px rgba(201,183,155,.28),inset 0 1px 0 rgba(255,255,255,.03);padding:24px;margin-bottom:14px}
+.num{display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:30px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);border:1px solid var(--edge);background:rgba(201,183,155,.06);margin-bottom:12px;white-space:nowrap}
+.shot{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin-bottom:16px;background:#000}
+.shot.round{max-width:320px;margin-left:auto;margin-right:auto;border-radius:50%}
+.pair{display:grid;gap:10px}
+.was,.now{padding:14px 16px;border-radius:12px}
+.was{background:rgba(255,255,255,.025);border:1px solid var(--line)}
+.now{background:rgba(201,183,155,.06);border:1px solid rgba(201,183,155,.28);box-shadow:0 0 24px -12px var(--glow)}
+.tag{display:block;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+.was .tag{color:var(--dim)}
+.now .tag{color:var(--accent)}
+.was p{color:var(--mute);font-size:14px}
+.now p{color:#F2EEE8;font-size:15px}
+.now p+p,.was p+p{margin-top:6px}
+.keep{color:var(--mute);font-size:14.5px;margin-top:6px}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sw i{display:inline-flex;align-items:center;gap:8px;font-style:normal;font-size:12.5px;color:var(--mute)}
+.sw i b{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);display:inline-block}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.g2 figure{margin:0}.g2 img{display:block;width:100%;border-radius:10px;border:1px solid var(--line)}
+.g2 figcaption{font-size:12.5px;color:var(--mute);margin-top:6px}
+.dl{display:grid;gap:12px}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding:12px 22px;border-radius:16px;border:1px solid var(--edge);background:linear-gradient(180deg,var(--card2),var(--card));color:var(--text);text-decoration:none;transition:border-color .3s,box-shadow .3s}
+.btn:hover{border-color:rgba(201,183,155,.45);box-shadow:0 0 40px -14px rgba(201,183,155,.4)}
+.btn b{font-weight:500}.btn span{color:var(--mute);font-size:13px;white-space:nowrap}
+.tg{margin-top:14px;font-size:13.5px;color:var(--mute)}
+.tg.on{color:#F2EEE8;padding:12px 16px;border:1px solid var(--edge);border-radius:12px}
+footer{padding:30px 0 60px;color:var(--dim);font-size:13px;text-align:center;position:relative;z-index:1}
+@media (min-width:760px){.wrap{padding:0 32px}.card{padding:28px 30px}.pair{grid-template-columns:1fr 1fr}.dl{grid-template-columns:repeat(3,1fr)}.btn{flex-direction:column;align-items:flex-start;justify-content:center}}
+</style></head><body>
+
+<nav class="tabs"><div class="wrap">
+ <a href="#kryshka" class="on">Крышка</a><a href="#etiketka">Этикетка</a><a href="#cvet">Цвет</a><a href="#faily">Файлы</a>
+</div></nav>
+
+<main>
+<div class="hero"><div class="wrap"><div class="hero-card">
+ <div class="top">Для дизайнера · правки к макету «паста.pdf»</div>
+ <div class="brand">MIRCAP XIII</div>
+ <h1>Что сейчас в макете и что поменять</h1>
+ <p class="lead">Ваш макет берём за основу: раскладку, спартанца, камень и строки STRONG HOLD, MATTE FINISH, EASY TO WASH OUT оставляем. В каждой правке сначала то, что стоит сейчас, а под ним то, что нужно поставить.</p>
+ <div class="hstats"><div><b>4</b><span>крышка</span></div><div><b>6</b><span>этикетка</span></div><div><b>2</b><span>цвет</span></div></div>
+</div></div></div>
+
+<section id="kryshka"><div class="wrap">
+ <div class="shead"><span class="eyebrow">Крышка</span><h2>Одна крышка вместо двух</h2></div>
+ <div class="g2">
+  <figure><img src="img/lid2.webp" alt=""><figcaption>Сейчас: страница 2</figcaption></figure>
+  <figure><img src="img/lid3.webp" alt=""><figcaption>Сейчас: страница 3, её берём за основу</figcaption></figure>
+ </div>
+ <div class="card"><span class="num">Правка 1</span><h3>Название бренда</h3><div class="pair">
+  <div class="was"><span class="tag">Сейчас</span><p>MIRCAP XIII набрано шрифтом Optima</p></div>
+  <div class="now"><span class="tag">Нужно</span><p>Готовый логотип из архива: MIRCAP разрядкой, XIII между бордовыми линиями</p></div>
+ </div><img class="shot" src="img/final_color.webp" alt="" style="margin:16px 0 0"></div>
+ <div class="card"><span class="num">Правка 2</span><h3>Подпись под логотипом</h3><div class="pair">
+  <div class="was"><span class="tag">Сейчас</span><p>КОСМЕТИКА ДЛЯ МУЖЧИН</p></div>
+  <div class="now"><span class="tag">Нужно</span><p>MEN’S COSMETICS</p><p style="color:var(--mute);font-size:13.5px">Шрифт Montserrat Medium</p></div>
+ </div></div>
+ <div class="card"><span class="num">Правка 3</span><h3>Название продукта</h3><div class="pair">
+  <div class="was"><span class="tag">Сейчас</span><p>КРЕМ<br>ДЛЯ УКЛАДКИ ВОЛОС</p></div>
+  <div class="now"><span class="tag">Нужно</span><p>MATTE PASTE</p></div>
+ </div></div>
+ <div class="card"><span class="num">Правка 4</span><h3>Объём на крышке</h3><div class="pair">
+  <div class="was"><span class="tag">Сейчас</span><p>100 g</p></div>
+  <div class="now"><span class="tag">Нужно</span><p>Убрать. Объём стоит только на этикетке</p></div>
+ </div></div>
+ <p class="keep">Итог на крышке: логотип, MEN’S COSMETICS, MATTE PASTE, спартанец на камне.</p>
+</div></section>
+
+<section id="etiketka"><div class="wrap">
+ <div class="shead"><span class="eyebrow">Этикетка</span><h2>Текст и надписи</h2></div>
+ <img class="shot" src="img/label_full.webp" alt="">
+
+ <div class="card"><span class="num">Правка 5</span><h3>Заголовок слева</h3>
+  <img class="shot" src="img/l_text.webp" alt=""><div class="pair">
+  <div class="was"><span class="tag">Сейчас</span><p>КРЕМ ДЛЯ УКЛАДКИ ВОЛОС</p></div>
+  <div class="now"><span class="tag">Нужно</span><p>MATTE PASTE</p></div>
+ </div></div>
+
+ <div class="card"><span class="num">Правка 6</span><h3>Описание</h3><div class="pair">
+  <div class="was"><span class="tag">Сейчас</span><p>Легкая и пластичная текстура пасты обеспечивает максимальное удобство при нанесении и распределении по волосам. Благодаря инновационной формуле с кератиновыми комплексами, ваша прическа получает необходимое питание и защиту от внешних воздействий.</p></div>
+  <div class="now"><span class="tag">Нужно</span><p>Матовая паста для укладки волос. Держит форму весь день и не утяжеляет волосы. Аромат: итальянская кожа.</p></div>
+ </div><p class="keep">Кератина в составе нет. Свойства уже стоят в трёх строках справа, в описании их не повторяем.</p></div>
+
+ <div class="card"><span class="num">Правка 7</span><h3>Способ применения</h3><div class="pair">
+  <div class="was"><span class="tag">Сейчас</span><p>Способ применения: вымойте и высушите волосы, возьмите небольшое количество пасты на кончики пальцев, равномерно распределите по волосам, особенно на те участки, которые хотите зафиксировать. Сформируйте прическу, придавая желаемую форму.</p></div>
+  <div class="now"><span class="tag">Нужно</span><p>Способ применения: дайте вымытым волосам подсохнуть 10–15 минут. Разотрите немного пасты в ладонях до прозрачности. Распределите по всем волосам и задайте направление и текстуру. Для локонов наносите на влажные волосы.</p></div>
+ </div></div>
+
+ <div class="card"><span class="num">Правка 8</span><h3>У спартанца</h3>
+  <img class="shot" src="img/l_spartan.webp" alt="" style="max-width:420px"><div class="pair">
+  <div class="was"><span class="tag">Сейчас</span><p>100 g</p></div>
+  <div class="now"><span class="tag">Нужно</span><p>Логотип, под ним MEN’S COSMETICS и объём: 95 мл</p><p style="color:var(--mute);font-size:13.5px">Объём сверяем с заводом и пришлём точное значение. Писать «мл» или «г», не «g»</p></div>
+ </div></div>
+
+ <div class="card"><span class="num">Правка 9</span><h3>Строка про барбера</h3>
+  <img class="shot" src="img/l_props.webp" alt="" style="max-width:300px"><div class="pair">
+  <div class="was"><span class="tag">Сейчас</span><p>STRONG HOLD · Сильная фиксация<br>MATTE FINISH · Матовый эффект<br>EASY TO WASH OUT · Легко смывается</p></div>
+  <div class="now"><span class="tag">Нужно</span><p>Три строки оставить. Ниже добавить:</p><p>Crafted by a barber. 3 years, 38 attempts.</p></div>
+ </div></div>
+
+ <div class="card"><span class="num">Правка 10</span><h3>Состав</h3>
+  <img class="shot" src="img/l_legal.webp" alt=""><div class="pair">
+  <div class="was"><span class="tag">Сейчас</span><p>…глицерин, сopernicia сerifera (карнауба) воск…</p></div>
+  <div class="now"><span class="tag">Нужно</span><p>…глицерин, Copernicia Cerifera (карнауба) воск…</p></div>
+ </div><p class="keep">Меры предосторожности, изготовитель, срок годности, ЕАС и штрихкод оставляем как у Вас.</p></div>
+</div></section>
+
+<section id="cvet"><div class="wrap">
+ <div class="shead"><span class="eyebrow">Цвет</span><h2>Золото и камень</h2></div>
+ <div class="card"><span class="num">Правка 11</span><h3>Золото</h3><div class="pair">
+  <div class="was"><span class="tag">Сейчас</span><p>Тёплое оранжевое золото</p></div>
+  <div class="now"><span class="tag">Нужно</span><p>Розовое золото, градиент сверху вниз</p>
+   <div class="sw"><i><b style="background:#F3E2DC"></b>#F3E2DC</i><i><b style="background:#D9B4AA"></b>#D9B4AA</i><i><b style="background:#A9786C"></b>#A9786C</i><i><b style="background:#E6C9C0"></b>#E6C9C0</i><i><b style="background:#B98A7E"></b>#B98A7E</i></div></div>
+ </div><img class="shot" src="img/palette.webp" alt="" style="margin:16px 0 0"></div>
+ <div class="card"><span class="num">Правка 12</span><h3>Камень</h3>
+  <div class="g2">
+   <figure><img src="img/stone.webp" alt=""><figcaption>Сейчас: почти чёрный, с синевой</figcaption></figure>
+   <figure><img src="img/stone_tone.webp" alt=""><figcaption>Нужно: тот же камень, графитово-зелёный</figcaption></figure>
+  </div><div class="pair">
+  <div class="was"><span class="tag">Сейчас</span><p>Средний цвет RGB 4, 6, 10</p></div>
+  <div class="now"><span class="tag">Нужно</span><p>Около RGB 29, 31, 27 (#1D1F1B). Готовый файл в архиве: «камень-дизайнера_в-тоне-нашей-банки». Рельеф тот же, меняется только цвет</p></div>
+ </div></div>
+</div></section>
+
+<section id="faily"><div class="wrap">
+ <div class="shead"><span class="eyebrow">Файлы</span><h2>Исходники для работы</h2></div>
+ <div class="dl">
+  <a class="btn" href="../mircap-dizayner/files/MIRCAP-1_spartanec-i-kamen.zip" download><b>Спартанец и камень</b><span>ZIP · 36 МБ</span></a>
+  <a class="btn" href="../mircap-dizayner/files/MIRCAP-2_logotipy-shrifty-cveta.zip" download><b>Логотип, шрифты, цвета</b><span>ZIP · 2 МБ</span></a>
+  <a class="btn" href="../mircap-dizayner/files/MIRCAP-3_nasha-banka.zip" download><b>Наша банка, ориентир по стилю</b><span>ZIP · 27 МБ</span></a>
+ </div>
+ <p class="tg" id="tg">Если страница открыта в Telegram или Instagram, архивы там не скачиваются. Нажмите ⋯ вверху и выберите «Открыть в браузере».</p>
+</div></section>
+</main>
+<footer>MIRCAP XIII · Men’s cosmetics</footer>
+<script>(function(){var u=navigator.userAgent||'';if(/Telegram|Instagram|FBAN|FBAV|wv\)/i.test(u)||window.TelegramWebviewProxy){var t=document.getElementById('tg');if(t)t.className='tg on'}
+var L=[].slice.call(document.querySelectorAll('.tabs a')),S=L.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function f(){var y=scrollY+90,k=0;S.forEach(function(s,i){if(s.offsetTop<=y)k=i});L.forEach(function(a,i){a.classList.toggle('on',i===k)})}
+addEventListener('scroll',f,{passive:true});f()})();</script>
+</body></html>
