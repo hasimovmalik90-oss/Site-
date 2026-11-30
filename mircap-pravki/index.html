@@ -35,6 +35,8 @@ header p{color:var(--soft);max-width:620px;margin:18px auto 0}
 .hero-img{margin-top:34px;display:grid;gap:16px}
 .lid{width:min(420px,86%);margin:0 auto;display:block;filter:drop-shadow(0 30px 60px rgba(0,0,0,.7)) drop-shadow(0 0 60px rgba(168,67,79,.18))}
 .lab{width:100%;display:block;border-radius:8px;border:1px solid var(--edge);box-shadow:0 30px 70px -30px rgba(0,0,0,.9),0 0 60px -20px rgba(168,67,79,.25)}
+.shot3{width:100%;display:block;border-radius:14px;border:1px solid var(--edge)}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.g3 img{width:100%;display:block;border-radius:12px;border:1px solid var(--line)}.g3 .lidf{border-radius:50%;border:0}
 .cap{font-size:12.5px;color:var(--mute);letter-spacing:.04em}
 section{padding:48px 0;border-top:1px solid var(--line)}
 .eyebrow{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#D9B4AA;margin-bottom:14px;padding:6px 12px;border:1px solid var(--edge);border-radius:30px;background:rgba(217,180,170,.04)}
@@ -75,72 +77,73 @@ footer{padding:34px 0 60px;text-align:center;color:var(--mute);font-size:13px;bo
  <div class="k">Для дизайнера · макет банки</div>
  <div class="brand rg">MIRCAP XIII</div>
  <h1>Как должна выглядеть банка</h1>
- <p>Собрали на основе Вашего макета: раскладка, спартанец и камень Ваши, тексты и цвета финальные. Ниже по зонам выписано, что где стоит.</p>
+ <p>Финальный вид банки: раскладка и стиль как на нашем рендере, тексты и данные завода из Вашего макета. Ниже по зонам выписано, что где стоит.</p>
  <div class="hero-img">
-  <img class="lid" src="img/our_lid.webp" alt="Крышка">
-  <img class="lab" src="img/our_label.webp" alt="Этикетка">
-  <div class="cap">Крышка и развёртка этикетки</div>
+  <img class="shot3" src="img/v2_hero.webp" alt="Банка MIRCAP XIII">
+  <div class="g3"><img src="img/v2_front.webp" alt=""><img src="img/v2_back.webp" alt=""><img class="lidf" src="img/v2_lid.webp" alt=""></div>
+  <img class="lab" src="img/v2_label.webp" alt="Этикетка">
+  <div class="cap">Банка, лицо, оборот, крышка сверху и развёртка этикетки</div>
  </div>
 </div></header>
 
 <section id="kryshka"><div class="wrap">
  <div class="shead"><span class="eyebrow">Крышка</span><h2>Три надписи и спартанец</h2></div>
- <div class="card"><div class="f">
+ <div class="card"><img class="zone narrow" src="img/v2_lid.webp" alt="" style="max-width:300px;border-radius:50%"><div class="f">
   <div><span>Логотип</span><p>Готовый файл из архива: MIRCAP разрядкой, XIII между бордовыми линиями. Шрифтом не набирать</p></div>
   <div><span>Под логотипом</span><p class="big rg">MEN’S COSMETICS</p><p class="sm">Montserrat Medium, разрядка</p></div>
-  <div><span>Название продукта</span><p class="big rg">MATTE PASTE</p></div>
-  <div><span>Справа</span><p>Спартанец на камне. Объёма на крышке нет</p></div>
+  <div><span>Через короткую линию</span><p class="big rg">MATTE PASTE</p><p class="sm">Cinzel</p></div>
+  <div><span>Справа</span><p>Спартанец в тени, уходит за край. Объёма на крышке нет</p></div>
  </div></div>
 </div></section>
 
 <section id="etiketka"><div class="wrap">
- <div class="shead"><span class="eyebrow">Этикетка</span><h2>Четыре зоны, слева направо</h2></div>
+ <div class="shead"><span class="eyebrow">Этикетка</span><h2>Четыре стороны банки</h2></div>
 
- <div class="card"><h3>1. Слева: название и текст</h3>
-  <img class="zone" src="img/z_text.webp" alt=""><div class="f">
-  <div><span>Заголовок</span><p class="big rg">MATTE PASTE</p></div>
-  <div><span>Описание</span><p>Матовая паста для укладки волос. Держит форму весь день и не утяжеляет волосы. Аромат: итальянская кожа.</p></div>
-  <div><span>Способ применения</span><p>Дайте вымытым волосам подсохнуть 10–15 минут. Разотрите немного пасты в ладонях до прозрачности. Распределите по всем волосам и задайте направление и текстуру. Для локонов наносите на влажные волосы.</p></div>
- </div></div>
-
- <div class="card"><h3>2. Лицо банки: логотип и спартанец</h3>
-  <img class="zone narrow" src="img/z_front.webp" alt=""><div class="f">
+ <div class="card"><h3>1. Лицо: логотип и спартанец</h3>
+  <img class="zone" src="img/v2_z2.webp" alt=""><div class="f">
   <div><span>Логотип</span><p>Тот же файл, что на крышке</p></div>
   <div><span>Под логотипом</span><p class="big rg">MEN’S COSMETICS</p></div>
-  <div><span>Объём</span><p class="big">95 мл</p><p class="sm">Объём сверяем с заводом, точное значение пришлём. Пишем «мл» или «г», не «g»</p></div>
+  <div><span>Название</span><p class="big rg">MATTE PASTE</p></div>
+  <div><span>Объём</span><p class="big">95 мл</p><p class="sm">Сверяем с заводом, точное значение пришлём. Пишем «мл» или «г», не «g»</p></div>
  </div></div>
 
- <div class="card"><h3>3. Свойства</h3>
-  <img class="zone narrow" src="img/z_props.webp" alt="" style="max-width:280px"><div class="f">
+ <div class="card"><h3>2. Правый бок: свойства</h3>
+  <img class="zone" src="img/v2_z3.webp" alt=""><div class="f">
   <div><span>Три строки</span><p class="big rg">STRONG HOLD</p><p class="sm">Сильная фиксация</p><p class="big rg" style="margin-top:10px">MATTE FINISH</p><p class="sm">Матовый эффект</p><p class="big rg" style="margin-top:10px">EASY TO WASH OUT</p><p class="sm">Легко смывается</p></div>
-  <div><span>Ниже, через тонкую линию</span><p style="font-family:Cinzel,serif;letter-spacing:.06em">Crafted by a barber.<br>3 years, 38 attempts.</p></div>
  </div></div>
 
- <div class="card"><h3>4. Справа: обязательные данные</h3>
-  <img class="zone" src="img/z_legal.webp" alt=""><div class="f">
+ <div class="card"><h3>3. Оборот: обязательные данные</h3>
+  <img class="zone" src="img/v2_z4.webp" alt=""><div class="f">
   <div><span>Меры предосторожности</span><p class="sm">Избегайте попадания в глаза. Хранить при температуре от +5 °C до +25 °C вдали прямых солнечных лучей. Беречь от детей. Срок годности: 24 мес.</p></div>
   <div><span>Состав</span><p class="sm">Вода, каолин, цетеарет-20, пчелиный воск, сополимер VP/VA, полисорбат-20, иллитит, монтмориллонит, кальцит, глицерин, Copernicia Cerifera (карнауба) воск, вазелин, парфюмированная вода, феноксиэтанол, этилгексилглицерин.</p></div>
   <div><span>Изготовитель</span><p class="sm">ООО «Компания «Бьюти Лайн»», 420012, Россия, г. Казань, ул. Братьев Петряевых, д.5, к.4. по заказу ООО «Дельта Строй».</p></div>
-  <div><span>И ещё</span><p class="sm">ЕАС, штрихкод 4620397556162 и белое поле, как в Вашем макете</p></div>
+  <div><span>И ещё</span><p class="sm">Штрихкод 4620397556162 справа, знак ЕАС внизу слева</p></div>
+ </div></div>
+
+ <div class="card"><h3>4. Левый бок: описание</h3>
+  <img class="zone" src="img/v2_z1.webp" alt=""><div class="f">
+  <div><span>Заголовок</span><p class="rg" style="font-weight:600;letter-spacing:.08em">МАТОВАЯ ПАСТА ДЛЯ УКЛАДКИ ВОЛОС</p></div>
+  <div><span>Описание</span><p>Держит форму весь день и не утяжеляет волосы. Аромат: итальянская кожа.</p></div>
+  <div><span>Способ применения</span><p>Дайте вымытым волосам подсохнуть 10–15 минут. Разотрите немного пасты в ладонях до прозрачности. Распределите по всем волосам и задайте направление и текстуру. Для локонов наносите на влажные волосы.</p></div>
+  <div><span>Внизу, через линию</span><p style="font-family:Cinzel,serif;letter-spacing:.06em">Crafted by a barber.<br>3 years, 38 attempts.</p></div>
  </div></div>
 </div></section>
 
 <section id="cvet"><div class="wrap">
- <div class="shead"><span class="eyebrow">Цвет</span><h2>Розовое золото и зелёный камень</h2></div>
+ <div class="shead"><span class="eyebrow">Цвет</span><h2>Розовое золото и камень</h2></div>
  <div class="card"><div class="f">
   <div><span>Все надписи-акценты</span><p>Розовое золото, градиент сверху вниз</p>
    <div class="sw"><i><b style="background:#F3E2DC"></b>#F3E2DC 0%</i><i><b style="background:#D9B4AA"></b>#D9B4AA 42%</i><i><b style="background:#A9786C"></b>#A9786C 64%</i><i><b style="background:#E6C9C0"></b>#E6C9C0 82%</i><i><b style="background:#B98A7E"></b>#B98A7E 100%</i></div></div>
-  <div><span>Камень</span><p>Ваш камень в графитово-зелёном тоне, около #1D1F1B. Готовый файл в архиве: «камень-дизайнера_в-тоне-нашей-банки»</p>
-   <div class="g2"><div><img src="img/stone_tone.webp" alt=""><small>Этот камень</small></div><div><img src="img/stone.webp" alt=""><small>Не этот: слишком тёмный и синий</small></div></div></div>
-  <div><span>Обод крышки</span><p>Бордовый металл: #3A0B10, #9C3A46, #5A1820</p></div>
+  <div><span>Камень</span><p>Тёмный графитовый камень с зеленцой, как на рендере. Не синий и не чёрный</p></div>
+  <div><span>Обод крышки</span><p>Корпус и обод: бордовый металл #3A0B10, #9C3A46, #5A1820</p></div>
  </div></div>
 </div></section>
 
 <section id="faily"><div class="wrap">
  <div class="shead"><span class="eyebrow">Файлы</span><h2>Макет и исходники</h2></div>
  <div class="dl" style="margin-bottom:12px">
-  <a class="btn" href="files/MIRCAP-kryshka_maket.png" download><b>Наш макет крышки</b><span>PNG · 1600 px · 3 МБ</span></a>
-  <a class="btn" href="files/MIRCAP-etiketka_maket.png" download><b>Наш макет этикетки</b><span>PNG · 8348 px · 7 МБ</span></a>
+  <a class="btn" href="files/MIRCAP-kryshka_maket_v2.png" download><b>Макет крышки</b><span>PNG · 4096 px · 12 МБ</span></a>
+  <a class="btn" href="files/MIRCAP-etiketka_maket_v2.png" download><b>Развёртка этикетки</b><span>PNG · 8192 px · 10 МБ</span></a>
  </div>
  <div class="dl">
   <a class="btn" href="../mircap-dizayner/files/MIRCAP-1_spartanec-i-kamen.zip" download><b>Спартанец и камень</b><span>ZIP · 36 МБ</span></a>
