@@ -269,7 +269,7 @@ const shotsEl=document.getElementById('shots'), copiesEl=document.getElementById
 const shots=[], copies=[], loads=[];
 SCENES.forEach((s,i)=>{
   const d=document.createElement('div'); d.className='shot';
-  d.style.zIndex=i; d.innerHTML=`<div class="pic"><img src="img/${s.img}.jpg" alt="" decoding="async"></div><div class="shade"></div>`;
+  d.innerHTML=`<div class="pic"><img src="img/${s.img}.jpg" alt="" decoding="async"></div><div class="shade"></div>`;
   shotsEl.appendChild(d);
   loads.push(d.querySelector('img').decode().catch(()=>{}));
   shots.push({el:d,pic:d.querySelector('.pic'),img:d.querySelector('img'),shade:d.querySelector('.shade')});
@@ -361,26 +361,35 @@ const edge=document.getElementById('edge'), hint=document.getElementById('hint')
 frameFocus();
 
 function render(i,e,hold){
+  /* Следующий кадр всегда лежит ГОТОВЫМ под текущим (уже отрисован телефоном),
+     шторка открывает его: окно текущего кадра уезжает вверх, картинка в нём стоит.
+     Раньше следующий кадр включался в момент старта шторки, и телефон
+     дорисовывал полноэкранное фото прямо на ходу: отсюда рывок на каждом переходе.
+     Предыдущий кадр тоже держим готовым: для прокрутки назад. */
+  const kb=narrow ? lerp(1.01,1.04,hold) : lerp(1.03,1.09,hold);
+  const up=narrow?5:14, down=narrow?8:22;
   shots.forEach((s,k)=>{
-    let o=0, sc=1, ty=0, shade=0, win=0;   // win: насколько окно кадра опущено вниз (px)
-    // на телефоне движение мягче: фото не уезжает за край экрана
-    const kb=narrow ? lerp(1.01,1.04,hold) : lerp(1.03,1.09,hold);
-    const up=narrow?5:14, down=narrow?8:22;
+    let on=false, z=0, sc=1, ty=0, shade=0, win=0, o=1;
     if(k===i){
-      o=1; sc=kb; ty=-e*up*VH/100; shade=e*.75;
-    }else if(k===i+1 && e>0){
-      // окно кадра поднимается снизу, картинка внутри стоит почти на месте
-      o=1; win=(1-e)*VH; ty=-win+(1-e)*down*VH/100; sc=narrow?1.01:1.03;
+      on=true; z=3; sc=kb;
+      win=-e*VH;                       // окно уезжает вверх
+      ty=e*VH - e*up*VH/100;           // картинка внутри почти на месте, чуть уходит вверх
+      shade=e*.75;
+      if(reduce){ win=0; ty=0; sc=1; o=1-e; }
+    }else if(k===i+1){
+      on=true; z=2; sc=narrow?1.01:1.03;
+      ty=(1-e)*down*VH/100;            // выходит снизу с лёгким сдвигом
+      if(reduce){ ty=0; sc=1; }
+    }else if(k===i-1){
+      on=true; z=1;                    // запас для прокрутки назад, закрыт текущим
     }
-    if(reduce){ sc=1; ty=0; win=0; if(k===i+1&&e>0) o=e; }
-    const on=o>0;
     if(s.on!==on){ s.on=on; s.el.style.visibility=on?'visible':'hidden'; }
-    if(on){
-      s.el.style.opacity=o<1?o.toFixed(3):'';
-      s.el.style.transform=`translate3d(0,${win.toFixed(1)}px,0)`;
-      s.pic.style.transform=`translate3d(0,${ty.toFixed(1)}px,0) scale(${sc.toFixed(4)})`;
-      s.shade.style.opacity=shade.toFixed(3);
-    }
+    if(!on) return;
+    if(s.z!==z){ s.z=z; s.el.style.zIndex=z; }
+    s.el.style.opacity=o<1?o.toFixed(3):'';
+    s.el.style.transform=`translate3d(0,${win.toFixed(1)}px,0)`;
+    s.pic.style.transform=`translate3d(0,${ty.toFixed(1)}px,0) scale(${sc.toFixed(4)})`;
+    s.shade.style.opacity=shade.toFixed(3);
   });
 
   // оранжевая кромка у шторки
