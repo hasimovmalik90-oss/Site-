@@ -12,52 +12,54 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root{
-    --ink:#f2efe8; --dim:rgba(242,239,232,.66); --accent:#ff7a1a;
-    --vh:1vh;                         /* фиксируется скриптом, чтобы адресная строка телефона не дёргала экран */
-    --side:clamp(20px,6vw,96px);
+    --ink:#f2efe8; --dim:rgba(242,239,232,.66); --mute:rgba(242,239,232,.42); --line:rgba(242,239,232,.14);
+    --accent:#ff7a1a; --bg:#0a0a09; --card:#131311;
+    --vh:1vh; --side:clamp(20px,6vw,96px);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{background:#000;color:var(--ink)}
-  body{font-family:Manrope,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+  html{background:var(--bg);scroll-padding-top:80px}
+  body{background:var(--bg);color:var(--ink);font-family:Manrope,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
   a{color:inherit;text-decoration:none}
+  img{display:block}
 
-  /* пока не загрузились шрифты, текст не показываем: иначе он прыгает при подмене */
   html:not(.ready) .copy, html:not(.ready) header, html:not(.ready) nav{opacity:0}
   .copy, header, nav{transition:opacity .5s}
 
   /* ---------- шапка ---------- */
   header{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;
-    padding:max(18px,env(safe-area-inset-top)) var(--side) 0}
+    padding:max(18px,env(safe-area-inset-top)) var(--side) 14px;transition:background .4s,opacity .5s}
+  header.solid{background:rgba(10,10,9,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   .logo{display:flex;align-items:center;gap:10px;font-family:Oswald;font-weight:700;letter-spacing:.14em;font-size:14px;line-height:1;text-transform:uppercase;white-space:nowrap}
   .logo svg{width:22px;height:22px;flex:none}
-  .btn{display:inline-flex;align-items:center;justify-content:center;font-family:Oswald;font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:13px;line-height:1;
-    height:42px;padding:0 20px;border:1px solid rgba(242,239,232,.45);background:rgba(0,0,0,.25);white-space:nowrap;
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:Oswald;font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:13px;line-height:1;
+    height:42px;padding:0 20px;border:1px solid rgba(242,239,232,.45);background:rgba(0,0,0,.25);white-space:nowrap;cursor:pointer;color:var(--ink);
     transition:background .25s,border-color .25s,color .25s}
   .btn:hover{background:var(--accent);border-color:var(--accent);color:#000}
+  .btn.fill{background:var(--accent);border-color:var(--accent);color:#000}
+  .btn.fill:hover{background:#ff8f3d}
 
   /* ---------- сцена ---------- */
   #track{position:relative}
   #stage{position:sticky;top:0;height:calc(var(--vh)*100);overflow:hidden;background:#000;contain:strict}
-  .shot{position:absolute;inset:0;opacity:0;will-change:transform,opacity;backface-visibility:hidden}
-  .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%;user-select:none;-webkit-user-drag:none}
-  .shot img.soft{opacity:0}
-  .shot::after{content:"";position:absolute;inset:0;
+  .shot{position:absolute;inset:0;opacity:0}
+  .pic{position:absolute;inset:0;will-change:transform;backface-visibility:hidden}
+  .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%;user-select:none;-webkit-user-drag:none}
+  .shot::after{content:"";position:absolute;inset:0;pointer-events:none;
     background:linear-gradient(90deg,rgba(0,0,0,.84) 0%,rgba(0,0,0,.55) 32%,rgba(0,0,0,0) 62%),
                linear-gradient(0deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 38%)}
-  .shot.final::after{background:rgba(0,0,0,.72)}
-  #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
-  #flash{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;will-change:opacity}
-  .grain{position:absolute;inset:-50%;pointer-events:none;opacity:.07;background-size:180px 180px;animation:grain .5s steps(4) infinite}
+  .shade{position:absolute;inset:0;background:#000;opacity:0;z-index:1;pointer-events:none}
+  #edge{position:absolute;left:0;right:0;height:2px;background:var(--accent);box-shadow:0 0 18px 2px rgba(255,122,26,.55);opacity:0;z-index:4;pointer-events:none;will-change:transform,opacity}
+  .grain{position:absolute;inset:-50%;pointer-events:none;opacity:.07;background-size:180px 180px;animation:grain .5s steps(4) infinite;z-index:3}
   @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
-  .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 60% 50%,rgba(0,0,0,0) 45%,rgba(0,0,0,.6) 100%)}
-  .bar{position:absolute;left:0;right:0;height:var(--bar,0px);background:#000;z-index:5}
+  .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 60% 50%,rgba(0,0,0,0) 45%,rgba(0,0,0,.6) 100%);z-index:2}
+  .bar{position:absolute;left:0;right:0;height:calc(var(--vh)*4);background:#000;z-index:5}
   .bar.top{top:0}.bar.bot{bottom:0}
 
-  /* ---------- текст ---------- */
+  /* ---------- текст сцены ---------- */
   .copy{position:absolute;z-index:6;left:var(--side);right:var(--side);bottom:max(11%,72px);max-width:680px;visibility:hidden}
   .kicker{font-family:Oswald;font-weight:500;font-size:12px;line-height:1;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:12px}
   .kicker::before{content:"";width:30px;height:1px;background:currentColor;flex:none}
-  .t{font-family:Oswald;font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:0;font-size:clamp(36px,min(6.2vw,10.5vh),96px)}
+  .t{font-family:Oswald;font-weight:700;text-transform:uppercase;line-height:1.02;letter-spacing:0;font-size:clamp(36px,min(6.2vw,10.5vh),96px)}
   .t.big{font-size:clamp(46px,min(9vw,15vh),140px)}
   .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.02em 0 .06em;margin-bottom:-.06em}
   .w>span{display:inline-block;will-change:transform}
@@ -66,10 +68,10 @@
   .fact b{font-family:Oswald;font-weight:700;font-size:clamp(44px,min(5vw,8vh),72px);line-height:.8;color:var(--ink)}
   .fact span{font-size:14px;line-height:1.3;color:var(--dim)}
   .row{will-change:transform,opacity}
-  .foot{position:absolute;z-index:6;left:var(--side);right:var(--side);bottom:max(22px,env(safe-area-inset-bottom));font-size:12px;color:rgba(242,239,232,.4);opacity:0}
 
   /* ---------- навигация справа ---------- */
-  nav{position:fixed;right:clamp(18px,3vw,44px);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+  nav{position:fixed;right:clamp(18px,3vw,44px);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px;align-items:flex-end;transition:opacity .4s}
+  nav.off{opacity:0;pointer-events:none}
   nav a{display:flex;align-items:center;gap:12px;font-size:11px;line-height:1;letter-spacing:.14em;text-transform:uppercase;font-family:Oswald;color:rgba(242,239,232,.38);transition:color .3s;padding:3px 0}
   nav a i{display:block;width:16px;height:1px;background:currentColor;transition:width .4s,background .4s}
   nav a.on{color:var(--ink)} nav a.on i{width:40px;background:var(--accent)}
@@ -77,19 +79,82 @@
   nav:hover a span{opacity:1;transform:none}
   nav:hover{background:linear-gradient(270deg,rgba(0,0,0,.55),rgba(0,0,0,0));padding:14px 0 14px 60px;margin:-14px 0 -14px -60px}
 
-  .hint{position:absolute;z-index:6;left:50%;bottom:24px;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:8px}
-  .hint i{width:1px;height:32px;background:linear-gradient(var(--ink),transparent);animation:drop 1.8s ease-in-out infinite}
+  .hint{position:absolute;z-index:6;left:50%;bottom:calc(var(--vh)*4 + 14px);transform:translateX(-50%);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:8px}
+  .hint i{width:1px;height:28px;background:linear-gradient(var(--ink),transparent);animation:drop 1.8s ease-in-out infinite}
   @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-  @media (max-width:1000px){ nav{display:none} }
+  /* ---------- обычная страница после анимации ---------- */
+  .page{position:relative;z-index:10;background:var(--bg)}
+  .page::before{content:"";position:absolute;left:0;right:0;top:-120px;height:120px;background:linear-gradient(rgba(10,10,9,0),var(--bg));pointer-events:none}
+  .sec{padding:clamp(72px,11vw,140px) var(--side);max-width:1440px;margin:0 auto}
+  .sec + .sec{border-top:1px solid var(--line)}
+  .h{font-family:Oswald;font-weight:700;text-transform:uppercase;line-height:1.06;font-size:clamp(34px,4.6vw,68px);max-width:16em}
+  .p{font-size:clamp(16px,1.3vw,18px);line-height:1.6;color:var(--dim);max-width:36em;margin-top:22px}
+
+  .about{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,6vw,96px);align-items:end}
+  .stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+  .stat{padding:26px 0 4px}
+  .stat + .stat{border-left:1px solid var(--line);padding-left:28px}
+  .stat b{display:block;font-family:Oswald;font-weight:700;font-size:clamp(52px,6vw,88px);line-height:.9}
+  .stat span{display:block;margin-top:12px;font-size:14px;line-height:1.4;color:var(--dim)}
+
+  .cards{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:clamp(36px,5vw,64px)}
+  .card{grid-column:span 2;background:var(--card);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);transition:border-color .3s}
+  .card:nth-child(1),.card:nth-child(2){grid-column:span 3}
+  .card:hover{border-color:rgba(255,122,26,.5)}
+  .card .im{aspect-ratio:16/9;overflow:hidden;position:relative}
+  .card .im img{width:100%;height:100%;object-fit:cover;object-position:70% 35%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .card:hover .im img{transform:scale(1.04)}
+  .card .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card .k{font-family:Oswald;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+  .card h3{font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:clamp(22px,1.9vw,28px);line-height:1.02}
+  .card p{font-size:15px;line-height:1.55;color:var(--dim);flex:1}
+  .card .go{margin-top:8px;align-self:flex-start;font-family:Oswald;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);display:inline-flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--accent)}
+  .card .go:hover{color:var(--accent)}
+
+  .contact{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,96px);align-items:start}
+  form{display:grid;gap:14px}
+  .f{display:grid;gap:8px}
+  .f label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-family:Oswald}
+  .f input,.f select,.f textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:0;padding:14px 16px;outline:none;transition:border-color .25s;-webkit-appearance:none;appearance:none}
+  .f select{background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:44px}
+  .f textarea{min-height:110px;resize:vertical}
+  .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--accent)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  form .btn{height:54px;font-size:14px;margin-top:6px}
+  .note{font-size:13px;color:var(--mute);line-height:1.5}
+  .msg{font-size:14px;color:var(--accent);min-height:1.4em}
+  footer{border-top:1px solid var(--line);padding:28px var(--side);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);max-width:1440px;margin:0 auto}
+
+  /* ---------- выбор перехода (только на этапе согласования) ---------- */
+  #pick{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;gap:4px;padding:4px;background:rgba(10,10,9,.82);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .4s}
+  #pick.off{opacity:0;pointer-events:none}
+  #pick b{font-family:Oswald;font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);padding:0 10px;display:flex;align-items:center}
+  #pick button{font-family:Oswald;font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:none;border:0;padding:9px 14px;cursor:pointer}
+  #pick button.on{background:var(--accent);color:#000}
+
+  @media (max-width:1000px){
+    nav{display:none}
+    .about,.contact{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr 1fr}
+    .card,.card:nth-child(1),.card:nth-child(2){grid-column:span 1}
+    .card:nth-child(1){grid-column:span 2}
+  }
   @media (max-height:520px){ .hint{display:none} }
   @media (max-width:760px){
-    .shot img{object-position:72% 45%}
+    .pic img{object-position:72% 45%}
     .shot::after{background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.6) 42%,rgba(0,0,0,.08) 72%)}
     .copy{bottom:max(9%,56px)}
     .hint{display:none}
+    .bar{height:calc(var(--vh)*2.5)}
     .btn{height:38px;padding:0 14px;font-size:12px}
     .logo{font-size:13px;letter-spacing:.1em}
+    .cards{grid-template-columns:1fr}
+    .card:nth-child(1){grid-column:span 1}
+    .two{grid-template-columns:1fr}
+    .stat + .stat{padding-left:18px}
+    #pick b{display:none}
+    #pick button{padding:9px 11px}
   }
   @media (max-width:360px){ .logo span{display:none} }
   @media (prefers-reduced-motion:reduce){ .grain,.hint i{animation:none} }
@@ -97,12 +162,12 @@
 </head>
 <body>
 
-<header>
+<header id="hdr">
   <a class="logo" href="#" data-go="0">
     <svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M3 4h7l3 9 3-9h7L15 22h-4L3 4z" fill="#ff7a1a"/></svg>
     <span>Бизнес Вектор</span>
   </a>
-  <a class="btn" href="#" data-go="last">Связаться</a>
+  <a class="btn" href="#contacts">Связаться</a>
 </header>
 
 <nav id="nav" aria-label="Направления"></nav>
@@ -110,82 +175,116 @@
 <div id="track">
   <div id="stage">
     <div id="shots"></div>
-    <canvas id="fx"></canvas>
-    <div id="flash"></div>
+    <div id="edge"></div>
     <div class="vignette"></div>
     <div class="grain" id="grain"></div>
     <div class="bar top"></div>
     <div class="bar bot"></div>
     <div id="copies"></div>
-    <div class="foot" id="foot">© Бизнес Вектор</div>
     <div class="hint" id="hint"><span>листайте</span><i></i></div>
   </div>
 </div>
+
+<main class="page">
+  <section class="sec about" id="about">
+    <div>
+      <div class="kicker">О заводе</div>
+      <h2 class="h">Одна площадка, пять направлений</h2>
+      <p class="p">«Бизнес Вектор» производит асфальт, бетонную смесь и битумную эмульсию, хранит и реализует битум, сдаёт склады в аренду и предоставляет землю под строительство складов.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>3</b><span>гектара земли на территории завода</span></div>
+      <div class="stat"><b>5</b><span>направлений на одной площадке</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="dirs">
+    <div class="kicker">Направления</div>
+    <h2 class="h">Чем мы занимаемся</h2>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="sec contact" id="contacts">
+    <div>
+      <div class="kicker">Связаться</div>
+      <h2 class="h">Обсудим Ваш объём</h2>
+      <p class="p">Оставьте заявку, и мы рассчитаем стоимость и сроки под Вашу задачу.</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="two">
+        <div class="f"><label for="fn">Имя</label><input id="fn" name="name" autocomplete="name"></div>
+        <div class="f"><label for="fp">Телефон</label><input id="fp" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7"></div>
+      </div>
+      <div class="f"><label for="fd">Направление</label><select id="fd" name="dir"></select></div>
+      <div class="f"><label for="fc">Комментарий</label><textarea id="fc" name="comment" placeholder="Объём, сроки, адрес объекта"></textarea></div>
+      <button class="btn fill" type="submit">Отправить заявку</button>
+      <div class="msg" id="msg" aria-live="polite"></div>
+      <p class="note">Нажимая кнопку, Вы соглашаетесь на обработку персональных данных.</p>
+    </form>
+  </section>
+
+  <footer><span>© Бизнес Вектор</span><span>Асфальт · бетон · битум · эмульсия · склады</span></footer>
+</main>
+
+<div id="pick"><b>Переход</b></div>
 
 <script>
 /* ===== сцены ===== */
 const SCENES = [
   { img:'0-brigada', nav:'Завод', big:true,
     kicker:'Завод', title:'Бизнес Вектор',
-    lead:'Асфальт, бетон, битум, склады и земля под застройку. Всё на одной площадке.',
-    tint:[255,140,60] },
+    lead:'Асфальт, бетон, битум, склады и земля под застройку. Всё на одной площадке.' },
   { img:'1-asfalt', nav:'Асфальт и бетон',
     kicker:'Производство', title:'Асфальт и бетонная смесь',
-    lead:'Выпускаем асфальтобетонную и бетонную смесь для дорог, площадок и строительства.',
-    tint:[255,120,40] },
+    lead:'Выпускаем асфальтобетонную и бетонную смесь для дорог, площадок и строительства.' },
   { img:'2-bitum', nav:'Битум',
     kicker:'Хранение и реализация', title:'Битум',
-    lead:'Принимаем битум на хранение и реализуем его с площадки завода.',
-    tint:[255,170,70] },
+    lead:'Принимаем битум на хранение и реализуем его с площадки завода.' },
   { img:'3-emulsiya', nav:'Эмульсия',
     kicker:'Производство', title:'Битумная эмульсия',
-    lead:'Выпускаем битумную эмульсию для дорожных работ.',
-    tint:[190,215,255] },
+    lead:'Выпускаем битумную эмульсию для дорожных работ.' },
   { img:'4-sklady', nav:'Склады',
     kicker:'Аренда', title:'Склады в аренду',
-    lead:'Сдаём складские помещения на территории завода.',
-    tint:[150,190,255] },
+    lead:'Сдаём складские помещения на территории завода.' },
   { img:'5-zemlya', nav:'Земля',
     kicker:'Под строительство', title:'Площади под склады',
     lead:'Земля на территории завода под строительство Ваших складов.',
-    fact:['3','гектара'],
-    tint:[255,190,90] },
-  { img:'0-brigada', nav:'Связаться', final:true,
-    kicker:'Связаться', title:'Обсудим Ваш объём',
-    lead:'Рассчитаем стоимость и сроки под Вашу задачу.',
-    tint:[255,140,60] },
+    fact:['3','гектара'] },
 ];
 const N = SCENES.length;
-const PER  = 1.25;  // экранов прокрутки на одну сцену
-const HOLD = 0.28;  // доля, когда кадр стоит (камера медленно наезжает)
+const PER  = 1.15;   // экранов прокрутки на сцену
+const HOLD = 0.3;    // доля, когда кадр стоит
+const TAIL = 0.5;    // последний кадр стоит ещё полэкрана, потом наезжает обычная страница
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* неразрывный пробел после коротких слов, чтобы «и», «в», «под» не висели в конце строки */
+/* переход: shutter (шторка), dissolve (наплыв), gates (ворота) */
+const MODES = [['shutter','Шторка'],['dissolve','Наплыв'],['gates','Ворота']];
+let MODE = new URLSearchParams(location.search).get('t');
+if(!MODES.some(m=>m[0]===MODE)) MODE='shutter';
+
 const nb = s => s.replace(/(^|\s)(и|в|с|к|о|на|по|под|для|от|до|из|за)\s/gi,'$1$2 ');
 
-/* ===== высота экрана: фиксируем, адресная строка телефона ничего не сдвигает ===== */
+/* ===== высота экрана фиксируется ===== */
 let VH = innerHeight, lastW = innerWidth;
 const track = document.getElementById('track');
 function applyVH(){
   document.documentElement.style.setProperty('--vh', VH/100+'px');
-  track.style.height = ((N-1)*PER*VH + VH) + 'px';
+  track.style.height = (((N-1)*PER + TAIL)*VH + VH) + 'px';
 }
 applyVH();
 addEventListener('resize',()=>{
-  // пересчитываем только при реальной смене размера (поворот, окно), а не от прячущейся адресной строки
-  if (innerWidth!==lastW || Math.abs(innerHeight-VH)>150){ lastW=innerWidth; VH=innerHeight; applyVH(); resizeFx(); lastKey=''; }
+  if (innerWidth!==lastW || Math.abs(innerHeight-VH)>150){ lastW=innerWidth; VH=innerHeight; applyVH(); lastKey=''; }
 });
 
-/* ===== DOM ===== */
+/* ===== DOM сцены ===== */
 const shotsEl=document.getElementById('shots'), copiesEl=document.getElementById('copies'), navEl=document.getElementById('nav');
 const shots=[], copies=[], loads=[];
 SCENES.forEach((s,i)=>{
-  const d=document.createElement('div'); d.className='shot'+(s.final?' final':'');
-  d.innerHTML=`<img class="sharp" src="img/${s.img}.jpg" alt="" decoding="async"><img class="soft" src="img/b-${s.img}.jpg" alt="" decoding="async">`;
+  const d=document.createElement('div'); d.className='shot';
+  d.innerHTML=`<div class="pic"><img src="img/${s.img}.jpg" alt="" decoding="async"></div><div class="shade"></div>`;
   shotsEl.appendChild(d);
-  const [sharp,soft]=d.querySelectorAll('img');
-  loads.push(sharp.decode().catch(()=>{}));
-  shots.push({el:d,soft});
+  loads.push(d.querySelector('img').decode().catch(()=>{}));
+  shots.push({el:d,pic:d.querySelector('.pic'),shade:d.querySelector('.shade')});
 
   const c=document.createElement('div'); c.className='copy';
   const words=nb(s.title).split(' ').map(w=>`<span class="w"><span>${w}</span></span>`).join(' ');
@@ -196,23 +295,47 @@ SCENES.forEach((s,i)=>{
   copiesEl.appendChild(c);
   copies.push({el:c,words:[...c.querySelectorAll('.w>span')],rows:[...c.querySelectorAll('.row')]});
 
-  if(!s.final){
-    const a=document.createElement('a'); a.href='#'; a.dataset.go=i;
-    a.innerHTML=`<span>${s.nav}</span><i></i>`; navEl.appendChild(a);
-  }
+  const a=document.createElement('a'); a.href='#'; a.dataset.go=i;
+  a.innerHTML=`<span>${s.nav}</span><i></i>`; navEl.appendChild(a);
 });
 const navLinks=[...navEl.children];
 
-/* переход к сцене по клику (навигация, логотип, «Связаться») */
-const sceneTop = i => i*PER*VH + (i===N-1||i===0?0:HOLD*.35*PER*VH);
+/* ===== карточки направлений и форма ===== */
+const cardsEl=document.getElementById('cards'), sel=document.getElementById('fd');
+sel.innerHTML='<option value="">Выберите направление</option>';
+SCENES.slice(1).forEach(s=>{
+  cardsEl.insertAdjacentHTML('beforeend',`<article class="card">
+    <div class="im"><img src="img/${s.img}.jpg" alt="" loading="lazy" decoding="async"></div>
+    <div class="body"><div class="k">${s.kicker}</div><h3>${nb(s.title)}</h3><p>${nb(s.lead)}</p>
+    <a class="go" href="#contacts" data-dir="${s.title}">Обсудить</a></div></article>`);
+  sel.insertAdjacentHTML('beforeend',`<option>${s.title}</option>`);
+});
 document.addEventListener('click',e=>{
-  const a=e.target.closest('[data-go]'); if(!a) return;
+  const d=e.target.closest('[data-dir]'); if(d) sel.value=d.dataset.dir;
+});
+document.getElementById('form').addEventListener('submit',e=>{
   e.preventDefault();
-  const i=a.dataset.go==='last'?N-1:+a.dataset.go;
-  scrollTo({top:Math.min(sceneTop(i),track.offsetHeight-VH),behavior:'smooth'});
+  const msg=document.getElementById('msg'), ph=document.getElementById('fp');
+  if(ph.value.replace(/\D/g,'').length<10){ msg.textContent='Укажите телефон, чтобы мы могли перезвонить.'; ph.focus(); return; }
+  msg.textContent='Отправка заявок подключается, форма заработает после запуска сайта.';
 });
 
-/* шрифты: показываем текст только когда загрузились (максимум 2,5 с) */
+/* ===== переходы по клику ===== */
+const sceneTop = i => i===0 ? 0 : (i*PER + HOLD*.35*PER)*VH;
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-go]'); if(!a) return;
+  e.preventDefault(); scrollTo({top:sceneTop(+a.dataset.go),behavior:'smooth'});
+});
+
+/* ===== выбор перехода ===== */
+const pick=document.getElementById('pick');
+MODES.forEach(([k,label])=>{
+  const b=document.createElement('button'); b.textContent=label; b.className=k===MODE?'on':'';
+  b.onclick=()=>{ MODE=k; [...pick.querySelectorAll('button')].forEach(x=>x.classList.toggle('on',x===b));
+    history.replaceState(null,'',location.pathname+'?t='+k); lastKey=''; resetShots(); };
+  pick.appendChild(b);
+});
+
 Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]).then(()=>document.documentElement.classList.add('ready'));
 
 /* ===== утилиты ===== */
@@ -220,15 +343,16 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const easeOut=t=>1-Math.pow(1-t,3);
 const lerp=(a,b,t)=>a+(b-a)*t;
+const trackEnd=()=>((N-1)*PER+TAIL)*VH;
 
 function timeline(y){
-  const u=clamp(y/(PER*VH),0,N-1);
-  if(u>=N-1) return {i:N-1,e:0,hold:1,u};
+  const u=Math.max(0,y/(PER*VH));
+  if(u>=N-1) return {i:N-1,e:0,hold:clamp(.5+(u-(N-1))/(TAIL/PER)*.5),u};
   const i=Math.floor(u), f=u-i;
-  return {i, e: f<HOLD?0:ease((f-HOLD)/(1-HOLD)), hold: clamp(f/HOLD), u};
+  return {i, e:f<HOLD?0:ease((f-HOLD)/(1-HOLD)), hold:clamp(f/HOLD), u};
 }
 
-/* ===== доводка: отпустили посреди пролёта, страница сама доезжает до ближайшего кадра ===== */
+/* ===== доводка до ближайшего кадра ===== */
 let touching=false, settleT=0, autoScroll=false;
 addEventListener('touchstart',()=>{touching=true;},{passive:true});
 addEventListener('touchend',()=>{touching=false;armSettle();},{passive:true});
@@ -236,38 +360,12 @@ addEventListener('scroll',()=>{ if(!autoScroll) armSettle(); },{passive:true});
 function armSettle(){ clearTimeout(settleT); settleT=setTimeout(settle,170); }
 function settle(){
   if(touching) return;
-  const y=scrollY, {i,u}=timeline(y), f=u-i;
-  if(i>=N-1 || f<HOLD+.03 || f>.985) return;          // стоим на кадре: не трогаем
-  const goNext=(f-HOLD)/(1-HOLD)>.5;
-  const target = goNext ? (i+1===N-1 ? (N-1)*PER*VH : (i+1+HOLD*.35)*PER*VH) : (i+HOLD*.6)*PER*VH;
+  const {i,u}=timeline(scrollY), f=u-i;
+  if(i>=N-1 || f<HOLD+.03 || f>.985) return;
+  const next=(f-HOLD)/(1-HOLD)>.5;
+  const target=next ? (i+1===N-1 ? (N-1)*PER*VH : (i+1+HOLD*.35)*PER*VH) : (i+HOLD*.6)*PER*VH;
   autoScroll=true; scrollTo({top:Math.round(target),behavior:'smooth'});
   setTimeout(()=>autoScroll=false,700);
-}
-
-/* ===== искры пролёта ===== */
-const fx=document.getElementById('fx'), ctx=fx.getContext('2d');
-let W,H,DPR;
-const PCOUNT = innerWidth<760 ? 180 : 340;
-function resizeFx(){DPR=Math.min(devicePixelRatio||1,1.5);W=fx.width=Math.round(innerWidth*DPR);H=fx.height=Math.round(VH*DPR);}
-resizeFx();
-const P=[]; for(let k=0;k<PCOUNT;k++)P.push(spawn(true));
-function spawn(any){return{x:(Math.random()-.5)*2.4,y:(Math.random()-.5)*1.6,z:any?Math.random()+.05:1.05,s:Math.random(),hot:Math.random()<.22};}
-let fxOn=false;
-function drawFx(k,tint,dt){
-  if(k<.01){ if(fxOn){ctx.clearRect(0,0,W,H);fxOn=false;} return; }
-  fxOn=true; ctx.clearRect(0,0,W,H);
-  const cx=W*(innerWidth<760?.6:.62), cy=H*.46, F=Math.min(W,H)*.55, speed=.004+k*.055;
-  ctx.lineCap='round';
-  for(const q of P){
-    const z0=q.z; q.z-=speed*(.6+q.s)*dt;
-    if(q.z<=.04){Object.assign(q,spawn(false));continue;}
-    const x0=cx+q.x/z0*F, y0=cy+q.y/z0*F, x1=cx+q.x/q.z*F, y1=cy+q.y/q.z*F;
-    const a=k*clamp(1.15-q.z)*(q.hot?1:.55);
-    const c=q.hot?`255,${150+q.s*60|0},60`:tint;
-    ctx.strokeStyle=`rgba(${c},${a.toFixed(3)})`;
-    ctx.lineWidth=(q.hot?2.2:1.1)*DPR*(1.3-q.z);
-    ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1+(x1-x0)*k*2.5,y1+(y1-y0)*k*2.5);ctx.stroke();
-  }
 }
 
 /* ===== зерно ===== */
@@ -275,45 +373,54 @@ function drawFx(k,tint,dt){
 for(let k=0;k<im.data.length;k+=4){const v=Math.random()*255|0;im.data[k]=im.data[k+1]=im.data[k+2]=v;im.data[k+3]=255;}c.putImageData(im,0,0);
 document.getElementById('grain').style.backgroundImage=`url(${g.toDataURL()})`;})();
 
-/* ===== главный цикл ===== */
-const flash=document.getElementById('flash'), hint=document.getElementById('hint'), foot=document.getElementById('foot'), stage=document.getElementById('stage');
-let shown=scrollY, last=performance.now(), lastKey='';
-function frame(now){
-  const dt=Math.min(3,(now-last)/16.67); last=now;
-  const target=scrollY;
-  shown+=(target-shown)*clamp(.24*dt);
-  if(Math.abs(target-shown)<.5) shown=target;
+/* ===== кадры ===== */
+const edge=document.getElementById('edge'), hint=document.getElementById('hint'), hdr=document.getElementById('hdr');
+function resetShots(){ shots.forEach(s=>{s.el.style.clipPath='none';s.shade.style.opacity=0;}); edge.style.opacity=0; }
 
-  const {i,e,hold}=timeline(shown);
-  const key=i+'|'+e.toFixed(4)+'|'+hold.toFixed(4);
-  if(key!==lastKey){ lastKey=key; render(i,e,hold,dt); }
-  else if(e>0) drawFx(reduce?0:Math.sin(Math.PI*e), mix(i,e), dt);
-  requestAnimationFrame(frame);
+/* ступенчатая маска «ворота»: полосы поднимаются снизу по очереди */
+function gatesClip(t){
+  const n=innerWidth<760?4:6, pts=['0% 100%'];
+  for(let j=0;j<n;j++){
+    const h=clamp(t*1.45 - j*(.45/(n-1)))*100, x0=j/n*100, x1=(j+1)/n*100;
+    pts.push(`${x0}% ${100-h}%`,`${x1}% ${100-h}%`);
+  }
+  pts.push('100% 100%');
+  return `polygon(${pts.join(',')})`;
 }
-function mix(i,e){const a=SCENES[i].tint,b=SCENES[Math.min(i+1,N-1)].tint;return a.map((v,k)=>Math.round(lerp(v,b[k],e))).join(',');}
 
-function render(i,e,hold,dt){
-  const pulse=Math.sin(Math.PI*e), tint=mix(i,e);
-
+function render(i,e,hold){
   shots.forEach((s,k)=>{
-    let o=0, sc=1, soft=0, tx=0;
+    let o=0, sc=1, ty=0, shade=0, clip='none';
+    const kb=lerp(1.03,1.09,hold);
     if(k===i){
-      sc=lerp(1.03,1.09,hold)*(1+Math.pow(e,2)*.85); soft=clamp(e*1.6); tx=-e*4;
-      o=e<.6?1:1-ease((e-.6)/.4);
-    }else if(k===i+1){
-      const t=clamp((e-.36)/.64);
-      sc=lerp(1.5,1.03,easeOut(t)); soft=1-easeOut(clamp(t*1.25)); tx=(1-t)*5;
-      o=clamp((e-.36)/.28);
+      o=1; sc=kb;
+      if(MODE==='shutter'){ ty=-e*14; shade=e*.75; }
+      else if(MODE==='dissolve'){ sc=kb*(1+e*.05); }
+      else { sc=kb*(1+e*.04); shade=e*.6; }
+    }else if(k===i+1 && e>0){
+      if(MODE==='shutter'){ o=1; clip=`inset(${((1-e)*100).toFixed(2)}% 0 0 0)`; ty=(1-e)*22; sc=1.03; }
+      else if(MODE==='dissolve'){ o=ease(clamp(e*1.1)); sc=lerp(1.12,1.03,easeOut(e)); }
+      else { o=1; clip=gatesClip(e); ty=(1-e)*10; sc=1.03; }
     }
-    if(reduce){ sc=1; soft=0; tx=0; }
+    if(reduce){ sc=1; ty=0; if(MODE!=='dissolve'&&k===i+1&&e>0){o=e;clip='none';} }
     s.el.style.opacity=o;
-    if(o>0){ s.el.style.transform=`translate3d(${tx.toFixed(2)}%,0,0) scale(${sc.toFixed(4)})`; s.soft.style.opacity=soft.toFixed(3); }
+    if(o>0){
+      s.el.style.clipPath=clip;
+      s.pic.style.transform=`translate3d(0,${ty.toFixed(2)}%,0) scale(${sc.toFixed(4)})`;
+      s.shade.style.opacity=shade.toFixed(3);
+    }
   });
+
+  // оранжевая кромка у шторки
+  if(MODE==='shutter' && e>0 && e<1 && !reduce){
+    edge.style.opacity=Math.sin(Math.PI*e).toFixed(3);
+    edge.style.transform=`translate3d(0,${((1-e)*VH-1).toFixed(1)}px,0)`;
+  } else edge.style.opacity=0;
 
   copies.forEach((c,k)=>{
     let vis;
     if(k===i) vis=-clamp(e/.42);
-    else if(k===i+1) vis=1-clamp((e-.6)/.4);
+    else if(k===i+1) vis=1-clamp((e-.58)/.42);
     else vis=k<i?-1:1;
     const on=Math.abs(vis)<1;
     c.el.style.visibility=on?'visible':'hidden';
@@ -329,17 +436,30 @@ function render(i,e,hold,dt){
     });
   });
 
-  drawFx(reduce?0:pulse, tint, dt);
-  flash.style.opacity=reduce?0:(Math.pow(pulse,3)*.5).toFixed(3);
-  if(pulse>.01) flash.style.background=`radial-gradient(ellipse at 62% 46%, rgba(${tint},.95) 0%, rgba(${tint},.22) 35%, rgba(0,0,0,0) 70%)`;
-  const base=innerWidth<760?.025:.04;
-  stage.style.setProperty('--bar',Math.round(VH*(base+pulse*.05))+'px');
-  hint.style.opacity=clamp(1-shown/(VH*.25)).toFixed(3);
-  foot.style.opacity=(i===N-1?1:0);
-
   const cur=Math.round(i+e); navLinks.forEach((a,k)=>a.classList.toggle('on',k===cur));
 }
 
+/* ===== главный цикл ===== */
+let shown=scrollY, last=performance.now(), lastKey='';
+function frame(now){
+  const dt=Math.min(3,(now-last)/16.67); last=now;
+  const target=scrollY;
+  shown+=(target-shown)*clamp(.24*dt);
+  if(Math.abs(target-shown)<.5) shown=target;
+
+  const inStage = shown < trackEnd()+VH;
+  if(inStage){
+    const {i,e,hold}=timeline(Math.min(shown,trackEnd()));
+    const key=MODE+i+'|'+e.toFixed(4)+'|'+hold.toFixed(4);
+    if(key!==lastKey){ lastKey=key; render(i,e,hold); }
+  }
+  hint.style.opacity=clamp(1-shown/(VH*.25)).toFixed(3);
+  const past = target > trackEnd()-VH*.1;
+  document.getElementById('nav').classList.toggle('off',past);
+  pick.classList.toggle('off',past);
+  hdr.classList.toggle('solid',target > trackEnd()+VH*.6);
+  requestAnimationFrame(frame);
+}
 Promise.all(loads.slice(0,2)).finally(()=>requestAnimationFrame(frame));
 </script>
 </body>
