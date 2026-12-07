@@ -20,6 +20,11 @@
   html{background:var(--bg);scroll-padding-top:80px}
   body{background:var(--bg);color:var(--ink);font-family:Manrope,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
   a{color:inherit;text-decoration:none}
+  /* без кривых переносов: слова не рвутся, заголовки ровными строками */
+  *{hyphens:none;-webkit-hyphens:none;word-break:normal;overflow-wrap:normal}
+  .t,.h,.card h3{text-wrap:balance}
+  .lead,.p,.card p,.stat span,.note{text-wrap:pretty}
+  .kicker,.card .k,nav a,.btn,.f label{white-space:nowrap}
   img{display:block}
 
   html:not(.ready) .copy, html:not(.ready) header, html:not(.ready) nav{opacity:0}
@@ -40,21 +45,22 @@
 
   /* ---------- сцена ---------- */
   #track{position:relative}
+  #shots{position:absolute;inset:0;z-index:0}
   #stage{position:sticky;top:0;height:calc(var(--vh)*100);overflow:hidden;background:#000;contain:strict}
-  .shot{position:absolute;inset:0;opacity:0}
+  .shot{position:absolute;inset:0;overflow:hidden;visibility:hidden;will-change:transform;backface-visibility:hidden}
   .pic{position:absolute;inset:0;will-change:transform;backface-visibility:hidden}
   .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%;user-select:none;-webkit-user-drag:none}
-  .shot::after{content:"";position:absolute;inset:0;pointer-events:none;
+  .tint{position:absolute;inset:0;pointer-events:none;z-index:2;
     background:linear-gradient(90deg,rgba(0,0,0,.84) 0%,rgba(0,0,0,.55) 32%,rgba(0,0,0,0) 62%),
                linear-gradient(0deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 38%)}
-  .shade{position:absolute;inset:0;background:#000;opacity:0;z-index:1;pointer-events:none}
+  .shade{position:absolute;inset:0;background:#000;opacity:0;z-index:1;pointer-events:none;will-change:opacity}
   #edge{position:absolute;left:0;right:0;height:2px;background:var(--accent);box-shadow:0 0 18px 2px rgba(255,122,26,.55);opacity:0;z-index:4;pointer-events:none;will-change:transform,opacity}
   .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 60% 50%,rgba(0,0,0,0) 45%,rgba(0,0,0,.6) 100%);z-index:2}
   .bar{position:absolute;left:0;right:0;height:calc(var(--vh)*4);background:#000;z-index:5}
   .bar.top{top:0}.bar.bot{bottom:0}
 
   /* ---------- текст сцены ---------- */
-  .copy{position:absolute;z-index:6;left:var(--side);right:var(--side);bottom:max(11%,72px);max-width:680px;visibility:hidden}
+  .copy{position:absolute;z-index:6;left:var(--side);right:var(--side);bottom:max(11%,72px);max-width:840px;visibility:hidden}
   .kicker{font-family:Oswald;font-weight:500;font-size:12px;line-height:1;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:12px}
   .kicker::before{content:"";width:30px;height:1px;background:currentColor;flex:none}
   .t{font-family:Oswald;font-weight:700;text-transform:uppercase;line-height:1.02;letter-spacing:0;font-size:clamp(36px,min(6.2vw,10.5vh),96px)}
@@ -133,7 +139,7 @@
   }
   @media (max-height:520px){ .hint{display:none} }
   @media (max-width:760px){
-    .shot::after{background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.6) 42%,rgba(0,0,0,.08) 72%)}
+    .tint{background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.6) 42%,rgba(0,0,0,.08) 72%)}
     .copy{bottom:max(9%,56px)}
     .hint{display:none}
     .bar{height:calc(var(--vh)*2.5)}
@@ -163,6 +169,7 @@
 <div id="track">
   <div id="stage">
     <div id="shots"></div>
+    <div class="tint"></div>
     <div id="edge"></div>
     <div class="vignette"></div>
     <div class="bar top"></div>
@@ -180,8 +187,8 @@
       <p class="p">«Бизнес Вектор» производит асфальт, бетонную смесь и битумную эмульсию, хранит и реализует битум, сдаёт склады в аренду и предоставляет землю под строительство складов.</p>
     </div>
     <div class="stats">
-      <div class="stat"><b>3</b><span>гектара земли на территории завода</span></div>
-      <div class="stat"><b>5</b><span>направлений на одной площадке</span></div>
+      <div class="stat"><b>3</b><span>гектара земли<br>на территории завода</span></div>
+      <div class="stat"><b>5</b><span>направлений<br>на одной площадке</span></div>
     </div>
   </section>
 
@@ -238,12 +245,15 @@ const SCENES = [
 ];
 const N = SCENES.length;
 const PER  = 1.15;   // экранов прокрутки на сцену
-const HOLD = 0.3;    // доля, когда кадр стоит
+const HOLD = 0.2;    // доля, когда кадр стоит
 const TAIL = 0.5;    // последний кадр стоит ещё полэкрана, потом наезжает обычная страница
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
-const nb = s => s.replace(/(^|\s)(и|в|с|к|о|на|по|под|для|от|до|из|за)\s/gi,'$1$2 ');
+/* короткие слова не висят в конце строки: склеиваем со следующим словом */
+const SHORT='и|а|но|не|ни|в|во|с|со|к|ко|о|об|у|на|по|под|для|от|до|из|за|при|про|без|или|мы|Вы';
+const reShort=new RegExp(/(^|[\s «(])/.source+'('+SHORT+') ','gi');
+const nb = s => s.replace(reShort,'$1$2\u00a0').replace(reShort,'$1$2\u00a0').replace(/(\d) (?=[А-Яа-яЁё])/g,'$1\u00a0');
 
 /* ===== высота экрана фиксируется ===== */
 let VH = innerHeight, lastW = innerWidth;
@@ -262,7 +272,7 @@ const shotsEl=document.getElementById('shots'), copiesEl=document.getElementById
 const shots=[], copies=[], loads=[];
 SCENES.forEach((s,i)=>{
   const d=document.createElement('div'); d.className='shot';
-  d.innerHTML=`<div class="pic"><img src="img/${s.img}.jpg" alt="" decoding="async"></div><div class="shade"></div>`;
+  d.style.zIndex=i; d.innerHTML=`<div class="pic"><img src="img/${s.img}.jpg" alt="" decoding="async"></div><div class="shade"></div>`;
   shotsEl.appendChild(d);
   loads.push(d.querySelector('img').decode().catch(()=>{}));
   shots.push({el:d,pic:d.querySelector('.pic'),img:d.querySelector('img'),shade:d.querySelector('.shade')});
@@ -343,21 +353,11 @@ function timeline(y){
   return {i, e:f<HOLD?0:ease((f-HOLD)/(1-HOLD)), hold:clamp(f/HOLD), u};
 }
 
-/* ===== доводка до ближайшего кадра ===== */
-let touching=false, settleT=0, autoScroll=false;
-addEventListener('touchstart',()=>{touching=true;},{passive:true});
-addEventListener('touchend',()=>{touching=false;armSettle();},{passive:true});
-addEventListener('scroll',()=>{ if(!autoScroll) armSettle(); },{passive:true});
-function armSettle(){ clearTimeout(settleT); settleT=setTimeout(settle,170); }
-function settle(){
-  if(touching) return;
-  const {i,u}=timeline(scrollY), f=u-i;
-  if(i>=N-1 || f<HOLD+.03 || f>.985) return;
-  const next=(f-HOLD)/(1-HOLD)>.5;
-  const target=next ? (i+1===N-1 ? (N-1)*PER*VH : (i+1+HOLD*.35)*PER*VH) : (i+HOLD*.6)*PER*VH;
-  autoScroll=true; scrollTo({top:Math.round(target),behavior:'smooth'});
-  setTimeout(()=>autoScroll=false,700);
-}
+/* Доводки до кадра нет: шторка идёт ровно за пальцем и сама не двигается.
+   На сенсорном экране кадр берётся прямо из прокрутки (у телефона своя инерция),
+   на компьютере колесо шагает рывками, поэтому там лёгкое сглаживание. */
+let touchMode=false;
+addEventListener('touchstart',()=>{touchMode=true;},{passive:true,once:true});
 
 /* ===== кадры ===== */
 const edge=document.getElementById('edge'), hint=document.getElementById('hint'), hdr=document.getElementById('hdr');
@@ -365,20 +365,23 @@ frameFocus();
 
 function render(i,e,hold){
   shots.forEach((s,k)=>{
-    let o=0, sc=1, ty=0, shade=0, clip='none';
+    let o=0, sc=1, ty=0, shade=0, win=0;   // win: насколько окно кадра опущено вниз (px)
     // на телефоне движение мягче: фото не уезжает за край экрана
     const kb=narrow ? lerp(1.01,1.04,hold) : lerp(1.03,1.09,hold);
     const up=narrow?5:14, down=narrow?8:22;
     if(k===i){
-      o=1; sc=kb; ty=-e*up; shade=e*.75;
+      o=1; sc=kb; ty=-e*up*VH/100; shade=e*.75;
     }else if(k===i+1 && e>0){
-      o=1; clip=`inset(${((1-e)*100).toFixed(2)}% 0 0 0)`; ty=(1-e)*down; sc=narrow?1.01:1.03;
+      // окно кадра поднимается снизу, картинка внутри стоит почти на месте
+      o=1; win=(1-e)*VH; ty=-win+(1-e)*down*VH/100; sc=narrow?1.01:1.03;
     }
-    if(reduce){ sc=1; ty=0; if(k===i+1&&e>0){o=e;clip='none';} }
-    s.el.style.opacity=o;
-    if(o>0){
-      s.el.style.clipPath=clip;
-      s.pic.style.transform=`translate3d(0,${ty.toFixed(2)}%,0) scale(${sc.toFixed(4)})`;
+    if(reduce){ sc=1; ty=0; win=0; if(k===i+1&&e>0) o=e; }
+    const on=o>0;
+    if(s.on!==on){ s.on=on; s.el.style.visibility=on?'visible':'hidden'; }
+    if(on){
+      s.el.style.opacity=o<1?o.toFixed(3):'';
+      s.el.style.transform=`translate3d(0,${win.toFixed(1)}px,0)`;
+      s.pic.style.transform=`translate3d(0,${ty.toFixed(1)}px,0) scale(${sc.toFixed(4)})`;
       s.shade.style.opacity=shade.toFixed(3);
     }
   });
@@ -416,7 +419,7 @@ let shown=scrollY, last=performance.now(), lastKey='';
 function frame(now){
   const dt=Math.min(3,(now-last)/16.67); last=now;
   const target=scrollY;
-  shown+=(target-shown)*clamp(.24*dt);
+  shown = touchMode ? target : shown+(target-shown)*clamp(.3*dt);
   if(Math.abs(target-shown)<.5) shown=target;
 
   const inStage = shown < trackEnd()+VH;
@@ -432,6 +435,61 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 Promise.all(loads.slice(0,2)).finally(()=>requestAnimationFrame(frame));
+
+/* ===== переносы: без висячих слов =====
+   Статичный текст прогоняем через ту же склейку коротких слов,
+   потом в абзацах подтягиваем слово на последнюю строку, если там осталось одно-два
+   (рецепт со страницы кейса Ксении: меряем реальные строки, откатываем, если вылезло). */
+(function(){
+  const NB='\u00a0';
+  document.querySelectorAll('.page .p,.page .h,.stat span,.note,footer span,.card p,.card h3').forEach(el=>{
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let n;
+    while((n=w.nextNode())){ const v=nb(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v; }
+  });
+  const SEL='.lead,.p,.card p,.stat span,.note';
+  const texts=el=>{const o=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(n.nodeValue.trim())o.push(n);return o;};
+  function lines(el){
+    const ws=[];
+    texts(el).forEach(n=>{const re=/[^ \n\t\u00a0]+/g;let m;while((m=re.exec(n.nodeValue))){
+      if(!/[0-9A-Za-zА-Яа-яЁё]/.test(m[0]))continue;
+      const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);
+      const rs=r.getClientRects();if(!rs.length)continue;const b=rs[rs.length-1];ws.push({t:b.top,h:b.height});}});
+    const c=[];let top=null;
+    ws.forEach(x=>{if(top!==null&&Math.abs(top-x.t)<x.h*.5)c[c.length-1]++;else{top=x.t;c.push(1);}});
+    return c;
+  }
+  function glueOne(el){
+    const ns=texts(el);let seen=false;
+    for(let i=ns.length-1;i>=0;i--){const t=ns[i].nodeValue;
+      for(let j=t.length-1;j>=0;j--){const ch=t.charAt(j);
+        if(ch===' '&&seen){ns[i].nodeValue=t.slice(0,j)+NB+t.slice(j+1);return()=>{ns[i].nodeValue=t;};}
+        if(ch!==' '&&ch!==NB&&ch!=='\n')seen=true;}}
+    return null;
+  }
+  function overflows(el){
+    const box=el.getBoundingClientRect();let bad=false;
+    texts(el).forEach(n=>{const r=document.createRange();r.selectNodeContents(n);
+      [...r.getClientRects()].forEach(q=>{if(q.right>box.right+1)bad=true;});});
+    return bad;
+  }
+  const orig=new Map();
+  function fix(){
+    document.querySelectorAll(SEL).forEach(el=>{
+      const ns=texts(el);   // при смене ширины начинаем с исходного текста
+      if(!orig.has(el)) orig.set(el,ns.map(n=>n.nodeValue)); else orig.get(el).forEach((v,k)=>{if(ns[k])ns[k].nodeValue=v;});
+      if(el.querySelector('br')||el.textContent.trim().split(/[ \u00a0]+/).length<4)return;
+      for(let step=0;step<5;step++){
+        const c=lines(el); if(c.length<2||c[c.length-1]>2)break;
+        const undo=glueOne(el); if(!undo)break;
+        const c2=lines(el);
+        if(overflows(el)||(c2.length>1&&c2[c2.length-2]<=1)){undo();break;}
+      }
+    });
+  }
+  const run=()=>{try{fix();}catch(e){}};
+  Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]).then(run);
+  let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(run,250);});
+})();
 </script>
 </body>
 </html>
