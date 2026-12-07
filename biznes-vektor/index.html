@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бизнес Вектор · завод</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0a; --ink:#f2efe8; --dim:rgba(242,239,232,.62); --line:rgba(242,239,232,.18);
+    --accent:#ff7a1a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--bg)}
+  body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- шапка ---------- */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:22px clamp(20px,4vw,56px);pointer-events:none}
+  header>*{pointer-events:auto}
+  .logo{display:flex;align-items:center;gap:12px;font-family:Oswald;font-weight:700;letter-spacing:.14em;font-size:15px;text-transform:uppercase}
+  .logo svg{width:26px;height:26px}
+  .btn{font-family:Oswald;font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:13px;
+    padding:13px 22px;border:1px solid rgba(242,239,232,.45);background:rgba(11,11,10,.25);backdrop-filter:blur(6px);
+    transition:background .3s,border-color .3s,color .3s}
+  .btn:hover{background:var(--accent);border-color:var(--accent);color:#0b0b0a}
+
+  /* ---------- сцена ---------- */
+  #track{position:relative}
+  #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+  .shot{position:absolute;inset:0;will-change:transform,filter,opacity;opacity:0}
+  .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+  .shot::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 32%,rgba(0,0,0,0) 62%),
+               linear-gradient(0deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 35%)}
+  #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+  #flash{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen}
+  .grain{position:absolute;inset:-50%;pointer-events:none;opacity:.07;background-size:180px 180px;animation:grain .5s steps(4) infinite}
+  @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
+  .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 60% 50%,rgba(0,0,0,0) 45%,rgba(0,0,0,.6) 100%)}
+  .bar{position:absolute;left:0;right:0;height:0;background:#000;z-index:5}
+  .bar.top{top:0}.bar.bot{bottom:0}
+
+  /* ---------- текст ---------- */
+  .copy{position:absolute;z-index:6;left:clamp(20px,6vw,96px);bottom:clamp(90px,16vh,170px);max-width:min(640px,88vw)}
+  .kicker{font-family:Oswald;font-weight:500;font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;display:flex;align-items:center;gap:14px}
+  .kicker::before{content:"";width:34px;height:1px;background:var(--accent)}
+  h1,h2{font-family:Oswald;font-weight:700;text-transform:uppercase;line-height:.92;letter-spacing:.005em}
+  h1{font-size:clamp(54px,9.5vw,150px)}
+  h2{font-size:clamp(40px,6.4vw,98px)}
+  .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.04em;margin-right:.22em}
+  .w>span{display:inline-block;will-change:transform}
+  .lead{margin-top:24px;font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:var(--dim);max-width:470px}
+  .fact{margin-top:28px;display:flex;align-items:baseline;gap:14px}
+  .fact b{font-family:Oswald;font-weight:700;font-size:clamp(44px,5vw,72px);line-height:1;color:var(--ink)}
+  .fact span{font-size:14px;color:var(--dim);max-width:200px;line-height:1.4}
+  .copy .row{will-change:transform,opacity}
+  .cta{display:inline-block;margin-top:30px}
+
+  /* ---------- навигация справа ---------- */
+  nav{position:fixed;right:clamp(18px,3vw,44px);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:16px;align-items:flex-end}
+  nav a{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-family:Oswald;color:rgba(242,239,232,.38);transition:color .4s}
+  nav a i{display:block;width:18px;height:1px;background:currentColor;transition:width .5s}
+  nav a.on{color:var(--ink)} nav a.on i{width:46px;background:var(--accent)}
+  nav a span{opacity:0;transform:translateX(8px);transition:opacity .4s,transform .4s}
+  nav a.on span, nav:hover a span{opacity:1;transform:none}
+
+  .hint{position:absolute;z-index:6;left:50%;bottom:28px;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:10px}
+  .hint i{width:1px;height:38px;background:linear-gradient(var(--ink),transparent);animation:drop 1.8s ease-in-out infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ---------- контакты ---------- */
+  #contacts{position:relative;z-index:10;background:var(--bg);padding:clamp(80px,14vh,160px) clamp(20px,6vw,96px);border-top:1px solid var(--line)}
+  #contacts h2{font-size:clamp(40px,6vw,88px)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:56px}
+  .cell{border-top:1px solid var(--line);padding-top:18px}
+  .cell small{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+  .cell p{font-family:Oswald;font-size:24px;letter-spacing:.02em}
+  .todo{color:var(--accent)!important}
+  footer{padding:28px clamp(20px,6vw,96px);color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+
+  @media (max-width:760px){
+    nav{display:none} .hint{display:none}
+    .shot img{object-position:72% 50%}
+    .shot::after{background:linear-gradient(0deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.1) 75%)}
+    .copy{bottom:clamp(60px,11vh,110px)}
+    .logo span{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.grain,.hint i{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top">
+    <svg viewBox="0 0 26 26" fill="none"><path d="M3 4h7l3 9 3-9h7L15 22h-4L3 4z" fill="#ff7a1a"/></svg>
+    <span>Бизнес Вектор</span>
+  </a>
+  <a class="btn" href="#contacts">Оставить заявку</a>
+</header>
+
+<nav id="nav"></nav>
+
+<div id="track">
+  <div id="stage">
+    <div id="shots"></div>
+    <canvas id="fx"></canvas>
+    <div id="flash"></div>
+    <div class="vignette"></div>
+    <div class="grain" id="grain"></div>
+    <div class="bar top" id="barT"></div>
+    <div class="bar bot" id="barB"></div>
+    <div id="copies"></div>
+    <div class="hint" id="hint"><span>листайте</span><i></i></div>
+  </div>
+</div>
+
+<section id="contacts">
+  <div class="kicker">Связаться</div>
+  <h2>Обсудим Ваш объём</h2>
+  <p class="lead">Оставьте заявку, и мы рассчитаем стоимость и сроки под Вашу задачу.</p>
+</section>
+<footer>© Бизнес Вектор</footer>
+
+<script>
+/* ===== данные сцен ===== */
+const SCENES = [
+  { img:'img/0-brigada.jpg', nav:'Завод', hero:true,
+    kicker:'Завод', title:'Бизнес Вектор',
+    lead:'Асфальт, бетон, битум, склады и земля под застройку. Всё на одной площадке.',
+    tint:[255,140,60] },
+  { img:'img/1-asfalt.jpg', nav:'Асфальт и бетон',
+    kicker:'Производство', title:'Асфальт и бетонная смесь',
+    lead:'Выпускаем асфальтобетонную и бетонную смесь для дорог, площадок и строительства.',
+    tint:[255,120,40] },
+  { img:'img/2-bitum.jpg', nav:'Битум',
+    kicker:'Хранение и реализация', title:'Битум',
+    lead:'Принимаем битум на хранение и реализуем его с площадки завода.',
+    tint:[255,170,70] },
+  { img:'img/3-emulsiya.jpg', nav:'Эмульсия',
+    kicker:'Производство', title:'Битумная эмульсия',
+    lead:'Выпускаем битумную эмульсию для дорожных работ.',
+    tint:[190,215,255] },
+  { img:'img/4-sklady.jpg', nav:'Склады',
+    kicker:'Аренда', title:'Склады в аренду',
+    lead:'Сдаём складские помещения на территории завода.',
+    tint:[150,190,255] },
+  { img:'img/5-zemlya.jpg', nav:'Земля',
+    kicker:'Под строительство', title:'Площади под склады',
+    lead:'Земля на территории завода под строительство Ваших складов.',
+    fact:['3','гектара свободной земли'],
+    tint:[255,190,90], cta:true },
+];
+const N = SCENES.length;
+const SCROLL_PER = 1.7;   // сколько экранов прокрутки на одну сцену
+const HOLD = 0.42;        // доля прокрутки, когда кадр стоит
+
+/* ===== сборка DOM ===== */
+const shotsEl = document.getElementById('shots'), copiesEl = document.getElementById('copies'), navEl = document.getElementById('nav');
+const track = document.getElementById('track');
+track.style.height = `calc(${(N-1)*SCROLL_PER*100}vh + 100vh)`;
+
+const shots = [], copies = [];
+SCENES.forEach((s,i)=>{
+  const d = document.createElement('div'); d.className='shot';
+  d.innerHTML = `<img src="${s.img}" alt="" ${i>1?'loading="lazy"':''}>`;
+  shotsEl.appendChild(d); shots.push(d);
+
+  const c = document.createElement('div'); c.className='copy';
+  const words = s.title.split(' ').map(w=>`<span class="w"><span>${w}</span></span>`).join('');
+  const T = s.hero ? 'h1' : 'h2';
+  c.innerHTML = `
+    <div class="row kicker">${s.kicker}</div>
+    <${T}>${words}</${T}>
+    <p class="row lead">${s.lead}</p>
+    ${s.fact?`<div class="row fact"><b>${s.fact[0]}</b><span>${s.fact[1]}</span></div>`:''}
+    ${s.cta?`<a class="row btn cta" href="#contacts">Оставить заявку</a>`:''}`;
+  copiesEl.appendChild(c);
+  copies.push({el:c, words:[...c.querySelectorAll('.w>span')], rows:[...c.querySelectorAll('.row')]});
+
+  const a = document.createElement('a'); a.href='#';
+  a.innerHTML = `<span>${s.nav}</span><i></i>`;
+  a.onclick = e => { e.preventDefault(); window.scrollTo({top: i*SCROLL_PER*innerHeight, behavior:'smooth'}); };
+  navEl.appendChild(a);
+});
+const navLinks=[...navEl.children];
+
+/* ===== утилиты ===== */
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const easeOut=t=>1-Math.pow(1-t,3);
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+/* прокрутка → (индекс сцены, прогресс перехода, прогресс стоянки) */
+function timeline(scrollY){
+  const u = clamp(scrollY/(SCROLL_PER*innerHeight), 0, N-1);
+  const i = Math.min(Math.floor(u), N-2), f = u - i;
+  if (u >= N-1) return {i:N-1, e:0, hold:1, p:N-1};
+  const e = f<HOLD ? 0 : ease((f-HOLD)/(1-HOLD));
+  const hold = clamp(f/HOLD);
+  return {i, e, hold, p:i+e};
+}
+
+/* ===== частицы пролёта (canvas) ===== */
+const fx=document.getElementById('fx'), ctx=fx.getContext('2d');
+let W,H,DPR;
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=fx.width=innerWidth*DPR;H=fx.height=innerHeight*DPR;}
+resize(); addEventListener('resize',resize);
+const P=[]; for(let k=0;k<420;k++)P.push(spawn(true));
+function spawn(any){return{x:(Math.random()-.5)*2.4,y:(Math.random()-.5)*1.6,z:any?Math.random()*1+.05:1.05,s:Math.random(),hot:Math.random()<.22};}
+function drawFx(intensity, tint, dt){
+  ctx.clearRect(0,0,W,H);
+  if(intensity<.01) return;
+  const cx=W*.62, cy=H*.48, F=Math.min(W,H)*.55;
+  const speed = 0.004 + intensity*0.055;
+  ctx.lineCap='round';
+  for(const q of P){
+    const z0=q.z; q.z -= speed*(0.6+q.s)*dt;
+    if(q.z<=0.04){Object.assign(q,spawn(false));continue;}
+    const x0=cx+q.x/z0*F, y0=cy+q.y/z0*F, x1=cx+q.x/q.z*F, y1=cy+q.y/q.z*F;
+    const a = intensity*clamp(1.15-q.z)*(q.hot?1:.55);
+    const [r,g,b] = q.hot?[255,150+q.s*60|0,60]:tint;
+    ctx.strokeStyle=`rgba(${r},${g},${b},${a})`;
+    ctx.lineWidth=(q.hot?2.2:1.1)*DPR*(1.3-q.z);
+    ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1+(x1-x0)*intensity*2.5,y1+(y1-y0)*intensity*2.5);ctx.stroke();
+  }
+}
+
+/* ===== зерно ===== */
+(function(){const g=document.createElement('canvas');g.width=g.height=180;const c=g.getContext('2d');const im=c.createImageData(180,180);
+for(let k=0;k<im.data.length;k+=4){const v=Math.random()*255|0;im.data[k]=im.data[k+1]=im.data[k+2]=v;im.data[k+3]=255;}c.putImageData(im,0,0);
+document.getElementById('grain').style.backgroundImage=`url(${g.toDataURL()})`;})();
+
+/* ===== главный цикл ===== */
+const flash=document.getElementById('flash'), barT=document.getElementById('barT'), barB=document.getElementById('barB'), hint=document.getElementById('hint');
+let shown=0, last=performance.now();
+function frame(now){
+  const dt=Math.min(3,(now-last)/16.67); last=now;
+  const target=scrollY; shown += (target-shown)*clamp(0.12*dt);
+  if(Math.abs(target-shown)<.3) shown=target;
+  const {i,e,hold,p}=timeline(shown);
+  const pulse=Math.sin(Math.PI*e);              // 0 → 1 → 0 по ходу перехода
+  const tintA=SCENES[i].tint, tintB=SCENES[Math.min(i+1,N-1)].tint;
+  const tint=tintA.map((v,k)=>Math.round(lerp(v,tintB[k],e)));
+
+  shots.forEach((el,k)=>{
+    let o=0, sc=1, bl=0, br=1, tx=0;
+    if(k===i){                                   // уходящий кадр: наезд и смаз
+      const kb=lerp(1.04,1.12,hold);
+      sc=kb*(1+Math.pow(e,2)*0.9); bl=e*22; br=1+e*.9; tx=-e*4;
+      o=e<.62?1:1-ease((e-.62)/.38);
+    }else if(k===i+1){                           // входящий кадр: выходит из смаза
+      const t=clamp((e-.38)/.62);
+      sc=lerp(1.55,1.04,easeOut(t)); bl=(1-easeOut(t))*24; br=lerp(1.8,1,easeOut(t)); tx=(1-t)*5;
+      o=clamp((e-.38)/.3);
+    }
+    el.style.opacity=o;
+    if(o>0){el.style.transform=`translate3d(${tx}%,0,0) scale(${sc})`;el.style.filter=`blur(${bl.toFixed(1)}px) brightness(${br.toFixed(2)}) contrast(1.08) saturate(.85)`;}
+  });
+
+  copies.forEach((c,k)=>{
+    let vis;                                     // -1 ушёл вверх, 0 на месте, 1 ещё снизу
+    if(k===i) vis = -clamp(e/.45);
+    else if(k===i+1) vis = 1-clamp((e-.62)/.38);
+    else vis = k<i?-1:1;
+    const active = Math.abs(vis)<1;
+    c.el.style.visibility=active?'visible':'hidden';
+    if(!active) return;
+    c.words.forEach((w,j)=>{
+      const st = vis>0 ? clamp(vis*1.25 - j*.08*(1-vis)) : vis;
+      w.style.transform=`translate3d(0,${(st*105).toFixed(1)}%,0)`;
+    });
+    c.rows.forEach((r,j)=>{
+      const st = vis>0 ? clamp(vis*1.4-(1-vis)*j*.05) : vis;
+      r.style.opacity=1-Math.abs(st)*1.3;
+      r.style.transform=`translate3d(0,${(st*30).toFixed(1)}px,0)`;
+      r.style.filter=st<0?`blur(${(-st*8).toFixed(1)}px)`:'none';
+    });
+  });
+
+  drawFx(pulse, tint, dt);
+  flash.style.opacity=(Math.pow(pulse,3)*.55).toFixed(3);
+  flash.style.background=`radial-gradient(ellipse at 62% 48%, rgba(${tint},.95) 0%, rgba(${tint},.25) 35%, rgba(0,0,0,0) 70%)`;
+  const bar=(innerHeight*0.045)+pulse*innerHeight*0.06;
+  barT.style.height=barB.style.height=bar+'px';
+  hint.style.opacity=clamp(1-shown/(innerHeight*.3));
+
+  const cur=Math.round(p); navLinks.forEach((a,k)=>a.classList.toggle('on',k===cur));
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
