@@ -347,6 +347,9 @@ function timeline(y){
   const u=Math.max(0,y/(PER*VH));
   if(u>=N-1) return {i:N-1,e:0,hold:clamp(.5+(u-(N-1))/(TAIL/PER)*.5),u};
   const i=Math.floor(u), f=u-i;
+  // первый кадр: шторка трогается сразу от пальца и идёт ровно за ним
+  // (без стоянки и без медленного разгона, иначе первый свайп ощущается как зависание)
+  if(i===0) return {i, e:f, hold:f, u};
   return {i, e:f<HOLD?0:ease((f-HOLD)/(1-HOLD)), hold:clamp(f/HOLD), u};
 }
 
@@ -403,7 +406,8 @@ function render(i,e,hold){
     if(k===i) vis=-clamp(e/.42);
     else if(k===i+1) vis=1-clamp((e-.58)/.42);
     else vis=k<i?-1:1;
-    const on=Math.abs(vis)<1;
+    // текст текущего и следующего кадра держим отрисованным заранее (спрятан маской)
+    const on=Math.abs(vis)<1 || k===i || k===i+1;
     c.el.style.visibility=on?'visible':'hidden';
     if(!on) return;
     c.words.forEach((w,j)=>{
