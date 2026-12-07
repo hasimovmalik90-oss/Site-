@@ -29,6 +29,8 @@
 
   html:not(.ready) .copy, html:not(.ready) header, html:not(.ready) nav{opacity:0}
   .copy, header, nav{transition:opacity .5s}
+  #curtain{position:fixed;inset:0;background:#000;opacity:.996;z-index:100;pointer-events:none;transition:opacity .6s ease}
+  #curtain.off{opacity:0}
 
   /* ---------- шапка ---------- */
   header{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;
@@ -152,6 +154,8 @@
 </style>
 </head>
 <body>
+
+<div id="curtain"></div>
 
 <header id="hdr">
   <a class="logo" href="#" data-go="0">
@@ -444,7 +448,18 @@ function frame(now){
   hdr.classList.toggle('solid',target > trackEnd()+VH*.6);
   requestAnimationFrame(frame);
 }
-Promise.all(loads.slice(0,2)).finally(()=>requestAnimationFrame(frame));
+/* ===== прогрев первой шторки =====
+   Первый переход тормозил на телефоне: в момент первого свайпа телефон впервые
+   отрисовывал второе фото, текст и кромку. Пока страница проявляется из чёрного,
+   невидимо прогоняем первые переходы туда и обратно, к свайпу всё уже готово. */
+const raf=()=>new Promise(r=>requestAnimationFrame(r));
+async function warm(){
+  const steps=[[0,.15],[0,.35],[0,.55],[0,.75],[0,.95],[1,0],[1,.5],[1,.95],[0,.6],[0,.3],[0,0]];
+  for(const [i,e] of steps){ render(i,e,e); await raf(); await raf(); }
+}
+Promise.race([Promise.all(loads),new Promise(r=>setTimeout(r,4000))])
+  .then(warm).catch(()=>{})
+  .finally(()=>{ lastKey=''; requestAnimationFrame(frame); requestAnimationFrame(()=>document.getElementById('curtain').classList.add('off')); });
 
 /* ===== переносы: без висячих слов =====
    Статичный текст прогоняем через ту же склейку коротких слов,
