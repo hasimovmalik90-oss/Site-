@@ -62,7 +62,6 @@
   /* ---------- текст сцены ---------- */
   .copy{position:absolute;z-index:6;left:var(--side);right:var(--side);bottom:max(11%,72px);max-width:840px;visibility:hidden}
   .kicker{font-family:Oswald;font-weight:500;font-size:12px;line-height:1;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:12px}
-  .kicker::before{content:"";width:30px;height:1px;background:currentColor;flex:none}
   .t{font-family:Oswald;font-weight:700;text-transform:uppercase;line-height:1.02;letter-spacing:0;font-size:clamp(36px,min(6.2vw,10.5vh),96px)}
   .t.big{font-size:clamp(46px,min(9vw,15vh),140px)}
   .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.02em 0 .06em;margin-bottom:-.06em}
@@ -76,12 +75,10 @@
   /* ---------- навигация справа ---------- */
   nav{position:fixed;right:clamp(18px,3vw,44px);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px;align-items:flex-end;transition:opacity .4s}
   nav.off{opacity:0;pointer-events:none}
-  nav a{display:flex;align-items:center;gap:12px;font-size:11px;line-height:1;letter-spacing:.14em;text-transform:uppercase;font-family:Oswald;color:rgba(242,239,232,.38);transition:color .3s;padding:3px 0}
-  nav a i{display:block;width:16px;height:1px;background:currentColor;transition:width .4s,background .4s}
-  nav a.on{color:var(--ink)} nav a.on i{width:40px;background:var(--accent)}
-  nav a span{opacity:0;transform:translateX(6px);transition:opacity .3s,transform .3s}
-  nav:hover a span{opacity:1;transform:none}
-  nav:hover{background:linear-gradient(270deg,rgba(0,0,0,.55),rgba(0,0,0,0));padding:14px 0 14px 60px;margin:-14px 0 -14px -60px}
+  nav a{display:flex;align-items:center;gap:12px;font-size:11px;line-height:1;letter-spacing:.14em;text-transform:uppercase;font-family:Oswald;color:rgba(242,239,232,.55);transition:color .3s;padding:3px 0}
+  nav a{text-shadow:0 1px 8px rgba(0,0,0,.7)}
+  nav a:hover{color:var(--ink)}
+  nav a.on{color:var(--accent)}
 
   .hint{position:absolute;z-index:6;left:50%;bottom:calc(var(--vh)*4 + 14px);transform:translateX(-50%);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:8px}
   .hint i{width:1px;height:28px;background:linear-gradient(var(--ink),transparent);animation:drop 1.8s ease-in-out infinite}
@@ -287,7 +284,7 @@ SCENES.forEach((s,i)=>{
   copies.push({el:c,words:[...c.querySelectorAll('.w>span')],rows:[...c.querySelectorAll('.row')]});
 
   const a=document.createElement('a'); a.href='#'; a.dataset.go=i;
-  a.innerHTML=`<span>${s.nav}</span><i></i>`; navEl.appendChild(a);
+  a.innerHTML=`<span>${s.nav}</span>`; navEl.appendChild(a);
 });
 const navLinks=[...navEl.children];
 
