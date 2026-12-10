@@ -1,0 +1,586 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Анализ ресторанов · Hamlet Dumikian</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#09090A;--card:#131315;--card2:#17171A;--line:rgba(255,255,255,.06);--edge:rgba(201,183,155,.16);--text:#E8E4DE;--mute:#9E988E;--dim:#6A645B;--accent:#C9B79B;--gold:#D9C29A;--glow:rgba(201,183,155,.18)}
+*{box-sizing:border-box;margin:0;padding:0;hyphens:none;-webkit-hyphens:none;word-break:normal;overflow-wrap:normal}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+html,body{overflow-x:clip;width:100%;max-width:100%}
+body{background:var(--bg);color:var(--text);font-family:Mulish,system-ui,sans-serif;font-weight:300;font-size:15px;line-height:1.6;position:relative}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+background:radial-gradient(ellipse 70% 40% at 50% -5%,rgba(201,183,155,.13),transparent 70%),
+radial-gradient(ellipse 50% 35% at 100% 45%,rgba(201,183,155,.05),transparent 70%),
+radial-gradient(ellipse 50% 35% at 0% 80%,rgba(201,183,155,.05),transparent 70%)}
+main,nav,.progress{position:relative;z-index:1}
+::selection{background:var(--accent);color:#0B0B0C}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:400;color:#F2EEE8;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:300;letter-spacing:.01em;text-shadow:0 0 40px rgba(201,183,155,.25)}
+h2{font-size:clamp(26px,3.6vw,38px)}
+h3{font-size:clamp(20px,2.4vw,24px)}
+p{text-wrap:pretty}
+.eyebrow{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.22em;color:var(--accent);margin-bottom:14px;padding:6px 12px;border:1px solid var(--edge);border-radius:30px;background:rgba(201,183,155,.05);box-shadow:0 0 18px -4px var(--glow)}
+section{padding:46px 0}
+.section-head{margin-bottom:22px}
+.slead{color:var(--accent);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(18px,2.2vw,21px);margin-top:12px;text-wrap:balance}
+.card,.mblock,.rcard,.price,.goal,.chip{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--edge);border-radius:18px;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 18px 50px -28px rgba(201,183,155,.28),inset 0 1px 0 rgba(255,255,255,.03)}
+.card{padding:26px 28px;margin-bottom:14px}
+.card p+p{margin-top:.8em}
+.concept p{color:var(--text);font-size:15px}
+.quote{margin-top:18px!important;padding:16px 18px;border-left:2px solid var(--accent);background:rgba(201,183,155,.05);border-radius:0 12px 12px 0;font-family:'Cormorant Garamond',serif;font-size:clamp(19px,2.3vw,22px);line-height:1.35;color:#F2EEE8}
+.after{color:var(--mute);font-size:14.5px;margin:18px 2px 0}
+.lab{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:18px 0 6px}
+.card>.lab:first-child,.card>.months:first-child{margin-top:0}
+.sub{font-family:'Cormorant Garamond',serif;font-size:19px;color:#F2EEE8;margin:18px 0 4px}
+.para{color:var(--text);font-size:14.5px;margin-top:8px}
+.note{color:var(--dim);font-size:13px;margin-top:10px;font-style:italic}
+.task{margin:2px 0 6px}.task .lab{margin-top:0}
+.lead{color:var(--mute);font-size:14.5px}
+/* hero */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:60}
+.progress i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,transparent,var(--accent),#F4E3BF);box-shadow:0 0 12px var(--accent)}
+.tabs{position:sticky;top:0;z-index:50;background:rgba(9,9,10,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:26px;height:52px;align-items:stretch}
+.tabs a{display:flex;align-items:center;color:var(--mute);text-decoration:none;font-size:13px;letter-spacing:.06em;border-bottom:2px solid transparent;transition:color .3s,border-color .3s;white-space:nowrap}
+.tabs a.on{color:#F2EEE8;font-weight:500;border-color:var(--accent)}
+.hero{text-align:center;padding:56px 0 30px}
+.hero-card{position:relative;overflow:hidden;padding:56px 30px 40px;border-radius:24px;border:1px solid var(--edge);background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(201,183,155,.10),transparent 70%),linear-gradient(180deg,var(--card2),var(--card));box-shadow:0 0 80px -20px rgba(201,183,155,.25),inset 0 1px 0 rgba(255,255,255,.04)}
+.halo{position:absolute;left:50%;top:-180px;width:520px;height:520px;margin-left:-260px;border-radius:50%;border:1px solid rgba(201,183,155,.14);pointer-events:none;animation:spin 40s linear infinite}
+.halo::before,.halo::after{content:'';position:absolute;border-radius:50%;border:1px dashed rgba(201,183,155,.12);inset:40px}
+.halo::after{inset:90px;border-style:solid;border-color:rgba(201,183,155,.08)}
+.halo{background:conic-gradient(from 0deg,transparent 0 80%,rgba(201,183,155,.18) 92%,transparent 100%);-webkit-mask:radial-gradient(circle,transparent 69%,#000 70%);mask:radial-gradient(circle,transparent 69%,#000 70%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .top{position:relative;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:22px;text-wrap:balance}
+.hero .fio{position:relative;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,3vw,28px);color:var(--accent);margin-bottom:12px;text-shadow:0 0 30px rgba(201,183,155,.35)}
+.hero h1{position:relative;max-width:700px;margin:0 auto}
+.hstats{position:relative;display:flex;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hstats div{min-width:120px;padding:14px 16px;border:1px solid var(--edge);border-radius:16px;background:rgba(201,183,155,.04)}
+.hstats b{display:block;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:36px;line-height:1;color:#F4F0EA;text-shadow:0 0 24px rgba(201,183,155,.4)}
+.hstats span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+/* goals */
+.goals{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.goal{padding:20px 22px;display:flex;gap:14px;align-items:flex-start;transition:border-color .4s,box-shadow .4s}
+.goal:hover,.rcard:hover,.chip:hover{border-color:rgba(201,183,155,.4);box-shadow:0 0 40px -14px rgba(201,183,155,.4)}
+.gn{flex:none;font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1;color:var(--accent);text-shadow:0 0 18px rgba(201,183,155,.4)}
+.goal p{font-size:14.5px;flex:1;min-width:0}
+.rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rcard{padding:22px 24px;transition:border-color .4s,box-shadow .4s}
+.rcard h3{margin-bottom:8px}.rcard p{color:var(--mute);font-size:14px}
+/* timeline */
+.tl{position:relative;margin-top:30px;padding-left:34px}
+.tl-line{position:absolute;left:10px;top:8px;bottom:8px;width:2px;background:rgba(201,183,155,.1);border-radius:2px}
+.tl-line i{display:block;width:100%;height:100%;transform-origin:50% 0;transform:scaleY(var(--p,0));background:linear-gradient(180deg,var(--accent),#F4E3BF);box-shadow:0 0 14px var(--accent);border-radius:2px}
+.mblock{position:relative;padding:26px 28px;margin-bottom:16px}
+.tl-dot{position:absolute;left:-30px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid rgba(201,183,155,.35);transition:background .5s,border-color .5s,box-shadow .5s}
+.mblock.lit .tl-dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 16px var(--accent)}
+.mnum{display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:30px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);border:1px solid var(--edge);background:rgba(201,183,155,.06);box-shadow:0 0 16px -4px var(--glow);margin-bottom:12px;white-space:nowrap}
+.mblock h3{margin-bottom:14px}
+.pts{list-style:none}
+.pts li{position:relative;padding:5px 0 5px 20px;font-size:14.5px;text-wrap:pretty}
+.pts li::before{content:'';position:absolute;left:2px;top:14px;width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px rgba(201,183,155,.7)}
+.gives{margin-top:16px;padding:14px 16px;background:rgba(201,183,155,.05);border:1px solid rgba(201,183,155,.12);border-left:2px solid var(--accent);border-radius:12px;color:var(--text);font-size:14.5px;text-wrap:pretty}
+.gives strong{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;font-weight:600}
+/* charts */
+.rchart{margin:10px 0 12px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.18)}
+.rrow+.rrow{margin-top:14px}
+.rcap{display:flex;align-items:baseline;gap:10px;margin-bottom:7px}
+.rcap b{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:26px;line-height:1;color:#F4F0EA;min-width:62px;text-shadow:0 0 20px rgba(201,183,155,.35);white-space:nowrap}
+.rcap span{color:var(--mute);font-size:13.5px}
+.rtrack{position:relative;height:8px;border-radius:8px;background:rgba(201,183,155,.08);overflow:hidden}
+.rtrack i{position:absolute;top:0;bottom:0;left:var(--a);width:calc(var(--b) - var(--a));border-radius:8px;background:linear-gradient(90deg,rgba(201,183,155,.5),#F4E3BF);box-shadow:0 0 14px rgba(201,183,155,.6);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.8,.2,1) .2s}
+.rtrack::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(9,9,10,.6) calc(10% - 1px) 10%)}
+.rchart.in .rtrack i{transform:scaleX(1)}
+.rchart.in .rrow:nth-child(2) .rtrack i{transition-delay:.45s}.rchart.in .rrow:nth-child(3) .rtrack i{transition-delay:.7s}
+.viz{margin:6px auto 18px;max-width:520px}
+.viz svg{display:block;width:100%;height:auto;overflow:visible}
+.ring{fill:none;stroke:rgba(201,183,155,.25);stroke-width:1}
+.ring.in2{stroke-dasharray:3 5}
+.sp{stroke:rgba(201,183,155,.28);stroke-width:1;stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 1s ease calc(var(--k)*.08s)}
+.fillp{fill:rgba(201,183,155,.07);stroke:var(--accent);stroke-width:1.5;stroke-dasharray:1200;stroke-dashoffset:1200;filter:drop-shadow(0 0 8px rgba(201,183,155,.5));transition:stroke-dashoffset 2.2s ease .3s}
+.od{fill:var(--accent);opacity:0;filter:drop-shadow(0 0 6px var(--accent));transition:opacity .5s ease calc(.6s + var(--k)*.12s)}
+.ol{fill:#E8E4DE;font-family:Mulish,sans-serif;font-size:15px;font-weight:400;opacity:0;transition:opacity .6s ease calc(.7s + var(--k)*.12s)}
+.core{fill:#F4E3BF;filter:drop-shadow(0 0 10px var(--accent))}
+.viz.in .sp{stroke-dashoffset:0}.viz.in .fillp{stroke-dashoffset:0}.viz.in .od,.viz.in .ol{opacity:1}
+.vc{fill:rgba(201,183,155,.05);stroke:var(--accent);stroke-width:1.2;stroke-dasharray:640;stroke-dashoffset:640;transition:stroke-dashoffset 1.8s ease}
+.v2{transition-delay:.3s}
+.viz.in .vc{stroke-dashoffset:0}
+.vt{fill:#F2EEE8;font-family:'Cormorant Garamond',serif;font-size:18px;text-anchor:middle;opacity:0;transition:opacity .8s ease 1s}
+.vm{fill:var(--accent);font-family:Mulish,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-anchor:middle;opacity:0;transition:opacity .8s ease 1.5s}
+.viz.in .vt,.viz.in .vm{opacity:1}
+.orbit{fill:none;stroke:rgba(201,183,155,.2);stroke-dasharray:4 6;animation:spin 60s linear infinite;transform-origin:260px 190px}
+.hn{opacity:0;transition:opacity .6s ease calc(.5s + var(--k)*.18s)}.viz.in .hn{opacity:1}
+.hn .od{opacity:1}
+.hc{fill:rgba(201,183,155,.08);stroke:var(--accent);stroke-width:1.2;filter:drop-shadow(0 0 16px rgba(201,183,155,.45));animation:pulse 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.hct{fill:#F4F0EA;font-family:'Cormorant Garamond',serif;font-size:17px}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.ro{fill:none;stroke:rgba(201,183,155,.25);stroke-width:30;opacity:.35}
+.ro2{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:810;stroke-dashoffset:810;transition:stroke-dashoffset 2s ease .4s;filter:drop-shadow(0 0 8px rgba(201,183,155,.6))}
+.ri{fill:rgba(201,183,155,.06);stroke:rgba(201,183,155,.35);stroke-width:1}
+.rit{fill:#E8E4DE;font-family:'Cormorant Garamond',serif;font-size:17px}
+.rot{fill:var(--accent);font-family:Mulish,sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .8s ease 1.4s}
+.viz.in .ro2{stroke-dashoffset:0}.viz.in .rot{opacity:1}
+/* chips */
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.chip{padding:16px 18px;font-size:14px;border-radius:14px;transition:border-color .4s,box-shadow .4s}
+/* results */
+.res{display:block}
+.resring{position:sticky;top:90px;width:140px;height:140px}
+.resring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rr0{fill:none;stroke:rgba(201,183,155,.1);stroke-width:5}
+.rr1{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;transition:stroke-dashoffset 2.2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 8px var(--accent))}
+.resring.in .rr1{stroke-dashoffset:0}
+.resring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:48px;color:#F4F0EA;text-shadow:0 0 24px rgba(201,183,155,.5)}
+.rlist{list-style:none;display:grid;gap:10px}
+.rlist li span{flex:1;min-width:0}
+.rlist li{display:flex;gap:14px;align-items:flex-start;padding:14px 18px;border:1px solid var(--edge);border-radius:14px;background:linear-gradient(180deg,var(--card2),var(--card));font-size:14.5px}
+.rlist li i{flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;border:1px solid var(--accent);position:relative;box-shadow:0 0 12px -2px var(--glow)}
+.rlist li i::after{content:'';position:absolute;left:6px;top:3px;width:5px;height:9px;border:solid var(--accent);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) scale(0);transition:transform .4s ease .5s}
+.rlist li.in i::after{transform:rotate(45deg) scale(1)}
+/* months */
+.months{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 14px}
+.mo{height:56px;border-radius:12px;border:1px solid var(--edge);background:rgba(201,183,155,.04);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.mo::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(201,183,155,.22),rgba(244,227,191,.08));transform-origin:0 50%;transform:scaleX(0);transition:transform .8s ease calc(var(--k)*.35s)}
+.months.in .mo::before{transform:scaleX(1)}
+.mo span{position:relative;font-family:'Cormorant Garamond',serif;font-size:26px;color:#F4F0EA}
+.mcap{grid-column:1/-1;text-align:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-top:6px}
+/* price */
+.price{padding:38px 24px;text-align:center;margin:0 auto 14px;max-width:560px;position:relative;overflow:hidden;background:radial-gradient(ellipse 80% 70% at 50% 0%,rgba(201,183,155,.14),transparent 70%),linear-gradient(180deg,var(--card2),var(--card));box-shadow:0 0 70px -20px rgba(201,183,155,.45),inset 0 1px 0 rgba(255,255,255,.04)}
+.price::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(244,227,191,.12),transparent);transform:skewX(-20deg);animation:shine 5s ease-in-out infinite 1s}
+@keyframes shine{0%{left:-60%}35%,100%{left:130%}}
+.price .pe{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;text-wrap:balance}
+.price .pz{color:var(--mute);font-size:14px;margin-top:10px}
+.price .pv b{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:56px;color:#F4F0EA;line-height:1;text-shadow:0 0 30px rgba(201,183,155,.4);white-space:nowrap}
+/* pilot */
+.pilot{display:flex;align-items:center;justify-content:center;gap:18px;margin:4px 0 22px}
+.pl{display:flex;flex-direction:column;align-items:center;gap:10px}
+.pl span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.pl.one i{width:22px;height:22px;border-radius:50%;background:var(--accent);box-shadow:0 0 22px var(--accent);animation:pulse 2.6s ease-in-out infinite}
+.pl.net{display:grid;grid-template-columns:repeat(5,14px);gap:8px;justify-items:center}
+.pl.net span{grid-column:1/-1;margin-top:2px}
+.pl.net i{width:14px;height:14px;border-radius:50%;border:1px solid var(--accent);opacity:.25;transition:opacity .6s,background .6s,box-shadow .6s}
+.pilot.in .pl.net i{opacity:1;background:rgba(201,183,155,.5);box-shadow:0 0 10px var(--accent)}
+.pilot.in .pl.net i:nth-child(1){transition-delay:1s}.pilot.in .pl.net i:nth-child(2){transition-delay:1.2s}.pilot.in .pl.net i:nth-child(3){transition-delay:1.4s}.pilot.in .pl.net i:nth-child(4){transition-delay:1.6s}.pilot.in .pl.net i:nth-child(5){transition-delay:1.8s}
+.parrow{width:120px;height:2px;background:rgba(201,183,155,.12);position:relative;overflow:hidden}
+.parrow i{position:absolute;inset:0;background:linear-gradient(90deg,var(--accent),#F4E3BF);transform-origin:0 50%;transform:scaleX(0);transition:transform 1s ease .3s}
+.pilot.in .parrow i{transform:scaleX(1)}
+/* divider */
+.divider{display:flex;align-items:center;gap:18px;max-width:880px;margin:30px auto 0;padding:0 24px}
+.divider span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.divider b{font-family:'Cormorant Garamond',serif;font-weight:400;font-style:italic;font-size:20px;color:var(--accent);white-space:nowrap}
+.closing{text-align:center;padding:30px 0 70px}
+.ornament{color:var(--accent);letter-spacing:.5em;opacity:.6;font-size:11px}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s ease;transition-delay:calc(var(--d,0)*.1s)}
+.js .rv.in{opacity:1;transform:none;filter:none}
+
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none;transition:none}.halo,.orbit,.hc,.price::after{animation:none}}
+@media(max-width:640px){
+  body{font-size:14.5px}
+  .wrap{padding:0 16px}
+  section{padding:32px 0}
+  .hero{padding:28px 0 14px}
+  .hero-card{padding:40px 18px 28px;border-radius:20px}
+  .hstats div{min-width:0;flex:1;padding:12px 8px}
+  .hstats b{font-size:30px}.hstats span{font-size:9.5px;letter-spacing:.1em}
+  .goals,.rgrid{grid-template-columns:1fr}
+  .chips{grid-template-columns:1fr}
+  .card,.mblock{padding:20px 18px}
+  .tl{padding-left:24px}.tl-line{left:4px}.tl-dot{left:-25px}
+  .res{grid-template-columns:1fr}.resring{position:relative;top:0;margin:0 auto;width:120px;height:120px}
+  .price .pz{color:var(--mute);font-size:14px;margin-top:10px}
+.price .pv b{font-size:44px}
+  .tabs .wrap{gap:22px}
+  .divider b{font-size:17px}
+  .ol{font-size:17px}
+  .viz.oct{margin-left:-6px;margin-right:-6px}
+}
+
+/* октагон: живая анимация */
+.sweep{transform-origin:200px 200px;animation:spin 7s linear infinite;opacity:0;transition:opacity 1s ease 2s}
+.viz.in .sweep{opacity:1}
+.swp{fill:url(#none);fill:rgba(201,183,155,.10)}
+.oct .fillp{transform-box:fill-box;transform-origin:center}
+.viz.oct.in .fillp{animation:breathe 4s ease-in-out 2.6s infinite}
+@keyframes breathe{50%{transform:scale(1.06);fill:rgba(201,183,155,.14)}}
+.viz.oct.in .od{animation:twinkle 2.8s ease-in-out infinite;animation-delay:calc(2s + var(--k)*.35s)}
+@keyframes twinkle{0%,100%{r:4;opacity:.8}40%{r:7;opacity:1}}
+.viz.oct.in .ol{animation:glowt 2.8s ease-in-out infinite;animation-delay:calc(2s + var(--k)*.35s)}
+@keyframes glowt{0%,100%{fill:#E8E4DE}40%{fill:#F4E3BF;filter:drop-shadow(0 0 6px rgba(201,183,155,.9))}}
+
+.nw{white-space:nowrap}
+@media(min-width:641px) and (max-width:900px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){
+  .card,.mblock{padding:18px 14px}
+  .tl{padding-left:18px}.tl-line{left:2px}.tl-dot{left:-21px;width:10px;height:10px}
+  h1{font-size:31px}
+  .pts li{font-size:14px}
+}
+
+h1,h2,h3,h4,.slead,.why,.quote,.reel,.facts b,.pg .num,.top5 a,.hero .fio,.qa h4{font-variant-numeric:lining-nums}
+a.chip{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--text);text-decoration:none}
+.chip small{flex:none;color:var(--accent);font-size:11px;white-space:nowrap}
+section[id]{scroll-margin-top:60px}
+.qa{padding:18px 0;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+.qa:last-child{border-bottom:0;padding-bottom:0}
+.qa h4{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(19px,2.2vw,22px);color:#F2EEE8;line-height:1.25;margin-bottom:4px}
+.qa .ql{color:var(--dim);font-size:12.5px;margin-bottom:10px}
+.qa .ql b{color:var(--accent);font-weight:600}
+.qa .tx{font-size:15px;color:var(--text)}
+.qa .meta{display:inline-block;color:var(--accent);font-size:11px;letter-spacing:.08em;margin-top:8px}
+.qa .team{display:inline-block;margin-left:8px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#E2A98F;border:1px solid rgba(226,169,143,.35);border-radius:30px;padding:2px 9px}
+.tops{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.tops a{font-size:12.5px;color:var(--text);text-decoration:none;border:1px solid var(--edge);border-radius:30px;padding:6px 12px;background:rgba(201,183,155,.04)}
+.tops a:hover{border-color:rgba(201,183,155,.45)}
+.bm{color:var(--mute);font-size:14px;margin-top:8px}
+.skip{list-style:none}
+.skip li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.skip li b{color:var(--accent);font-weight:600;margin-right:8px}
+.topic{padding:22px 0;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+.topic:last-child{border-bottom:0;padding-bottom:0}
+.topic h3{margin-bottom:6px}
+.topic .why{color:var(--accent);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;margin-bottom:10px}
+.topic .story{font-size:15px}
+.topic .quote{font-size:clamp(18px,2.1vw,21px)}
+.topic .src{margin-top:10px;font-size:12px;color:var(--dim)}
+.topic .src a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(201,183,155,.3)}
+.topic .note{font-size:13px}
+.tg{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.reel{margin-top:10px;padding:12px 16px;border-radius:12px;background:rgba(201,183,155,.06);border:1px solid var(--edge);font-family:'Cormorant Garamond',serif;font-size:clamp(19px,2.2vw,22px);color:#F2EEE8;line-height:1.3}
+.reel small{display:block;font-family:Mulish,sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.facts div{border:1px solid var(--edge);border-radius:14px;padding:14px;background:rgba(201,183,155,.03)}
+.facts b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:34px;white-space:nowrap;font-variant-numeric:lining-nums;color:var(--gold);line-height:1.1}
+.facts div>span{font-size:12px;color:var(--mute)}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pg{display:block;text-decoration:none;color:var(--text);padding:22px 22px 18px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--edge);border-radius:18px;transition:border-color .4s,box-shadow .4s}
+.pg:hover{border-color:rgba(201,183,155,.45);box-shadow:0 0 40px -14px rgba(201,183,155,.4)}
+.pg .num{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--accent);line-height:1}
+.pg .tag{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:10px 0 6px}
+.pg h3{margin-bottom:6px}
+.pg p{font-size:14px;color:var(--mute)}
+.pg .go{display:inline-block;margin-top:12px;color:var(--accent);font-size:13px}
+.pg.main{grid-column:1/-1}
+.top5{list-style:none;counter-reset:t}
+.top5 li{counter-increment:t;position:relative;padding:14px 0 14px 46px;border-bottom:1px solid var(--line)}
+.top5 li:last-child{border-bottom:0}
+.top5 li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--accent)}
+.top5 .tp{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.top5 a{font-family:'Cormorant Garamond',serif;font-size:22px;color:#F2EEE8;text-decoration:none;border-bottom:1px solid rgba(201,183,155,.3)}
+.top5 p{font-size:14px;color:var(--mute);margin-top:2px}
+.up{position:fixed;right:16px;bottom:18px;z-index:55;font-size:12px;color:var(--text);text-decoration:none;padding:9px 14px;border-radius:30px;border:1px solid var(--edge);background:rgba(19,19,21,.9);backdrop-filter:blur(8px)}
+@media(max-width:640px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.pages{grid-template-columns:1fr}.card{padding:22px 18px}}
+
+.subnav{position:sticky;top:0;z-index:60;background:rgba(9,9,10,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.subnav .in{max-width:880px;margin:0 auto;padding:0 24px;display:flex;gap:24px;height:50px;align-items:stretch;overflow-x:auto;scrollbar-width:none}
+.subnav .in::-webkit-scrollbar{display:none}
+.subnav a{display:flex;align-items:center;color:var(--mute);text-decoration:none;font-size:13px;letter-spacing:.06em;border-bottom:2px solid transparent;white-space:nowrap;transition:color .3s}
+.subnav a:hover{color:var(--text)}
+.subnav a.on{color:#F2EEE8;font-weight:600;border-bottom:3px solid var(--accent)}
+.subnav .s{display:none}
+@media(max-width:640px){.subnav .in{gap:11px;padding:0 12px;justify-content:space-between}.subnav a{font-size:11.5px;letter-spacing:.02em}.subnav .l{display:none}.subnav .s{display:inline}}
+@media(max-width:380px){.subnav .in{gap:8px;padding:0 8px}.subnav a{font-size:11px;letter-spacing:0}}
+html{scroll-padding-top:66px}
+
+.wrap{max-width:980px}
+.sub2{display:block;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:18px 0 8px}
+.card h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:24px;color:#F2EEE8;margin-bottom:12px}
+.tw{overflow-x:auto;margin:6px 0 4px;-webkit-overflow-scrolling:touch}
+.tw table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:lining-nums}
+.tw.wide table{min-width:760px}
+.tw.people table{table-layout:fixed}
+.tw th{text-align:left;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;padding:10px 10px;border-bottom:1px solid var(--edge);white-space:nowrap}
+.tw td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--text);vertical-align:top}
+.tw td:first-child{color:var(--mute)}
+.tw.wide td:first-child{white-space:nowrap}
+.tw tr:hover td{background:rgba(201,183,155,.04)}
+.pp{display:grid;grid-template-columns:150px 1fr;gap:0}
+.pp dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.pp dd{font-size:14.5px;color:var(--text);padding:9px 0;border-bottom:1px solid var(--line)}
+.pp b,.pts b,.tw b{color:#F2EEE8;font-weight:600}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.qt{border-left:2px solid var(--accent);padding:6px 0 6px 14px;font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.3;color:#F2EEE8}
+.qx{display:block}
+.qt,.pp dd,.pp dt,.qs>*{min-width:0}
+.tw:not(.wide) table{table-layout:fixed}
+.tw:not(.wide) td:first-child,.tw:not(.wide) th:first-child{width:56%}
+.tw.people td:first-child,.tw.people th:first-child{width:30%}
+.tw td,.facts span,.rest-head span{text-wrap:balance}
+.tw td.n{white-space:nowrap}
+.qt small{display:block;font-family:Mulish,sans-serif;font-size:11px;letter-spacing:.06em;color:var(--dim);margin-top:4px}
+details.menu{margin-top:16px;border:1px solid var(--edge);border-radius:14px;padding:4px 16px;background:rgba(201,183,155,.03)}
+details.menu summary{cursor:pointer;padding:10px 0;color:var(--accent);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.mg{padding:10px 0;border-top:1px solid var(--line)}
+.mg b{display:block;font-size:12px;color:#F2EEE8;letter-spacing:.06em;margin-bottom:3px}
+.mg p{font-size:13.5px;color:var(--mute);font-variant-numeric:lining-nums}
+.facts{margin:0 0 6px}
+.facts b{font-size:28px}
+.rest-head{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rest-head span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);border:1px solid var(--edge);border-radius:30px;padding:4px 11px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips a{font-size:13px;color:var(--text);text-decoration:none;border:1px solid var(--edge);border-radius:30px;padding:7px 14px;background:rgba(201,183,155,.04)}
+.chips a:hover{border-color:rgba(201,183,155,.45)}
+.rv{opacity:1!important;transform:none!important}
+@media(max-width:640px){.pp{grid-template-columns:minmax(0,1fr)}.pp dt{border-bottom:0;padding-bottom:0}.qs{grid-template-columns:minmax(0,1fr)}.facts b{font-size:24px}}
+</style></head><body>
+
+<div class="progress"><i></i></div>
+<main id="top"><header class="hero" id="brand"><div class="wrap"><div class="hero-card"><div class="top">Анализ&nbsp;· срез 08.12.2026</div><div class="fio">Hamlet&nbsp;Dumikian</div><h1>Рестораны «Долина» и Seasons</h1><p class="slead" style="margin-top:14px">6 точек, 6 аккаунтов Instagram, около 1 150 сторис, сайты, Telegram, отзывы на Яндексе, в 2ГИС, на Restoclub и Zoon. Внутренний документ.</p></div></div></header><section><div class="wrap"><div class="chips"><a href="#cheremushki">Черёмушки</a><a href="#avenue">Авеню Север</a><a href="#ami">Аминьевская</a><a href="#dmitrovka">Дмитровка</a><a href="#kolomna">Коломна</a><a href="#seasons">Seasons Ленинский</a><a href="#prices">Цены</a><a href="#common">Общее</a><a href="#artists">Артисты</a><a href="#questions">Вопросы</a></div></div></section><section id="net"><div class="wrap"><div class="section-head"><span class="eyebrow">01</span><h2>Сеть одной таблицей</h2></div><div class="card"><div class="tw wide"><table><thead><tr><th></th><th>Черёмушки</th><th>Авеню Север</th><th>Аминьевская</th><th>Дмитровка</th><th>Коломна</th><th>Seasons</th></tr></thead><tbody><tr><td class="n">Бренд</td><td class="n">Долина 5165</td><td class="n">Долина 5165</td><td class="n">Долина 5165</td><td class="n">Долина Солнца</td><td class="n">Долина Солнца</td><td class="n">Seasons</td></tr><tr><td class="n">Где</td><td>ТРЦ РИО, Большая Черёмушкинская 1</td><td>ТЦ Авеню Север, Коровинское шоссе 2</td><td>Квартал Вест, Аминьевское шоссе 6</td><td>ТРЦ РИО, Дмитровское шоссе 163А</td><td class="n">ТРЦ РИО, Коломна</td><td>ТРЦ РИО, Ленинский 109</td></tr><tr><td class="n">Работает</td><td class="n">с 2021-2022</td><td>с 17.05.2026 (гости с 29.04)</td><td>«Долина» с 22.10.2026, до этого Seasons</td><td class="n">с декабря 2015</td><td class="n">с 2016</td><td class="n">аккаунт с 2013</td></tr><tr><td class="n">Кухня</td><td class="n">армянская + мангал</td><td>как Черёмушки, дешевле на 5-25%</td><td>как Черёмушки + европейский блок Seasons</td><td class="n">своё меню, дешевле</td><td>своё, вдвое дешевле Москвы</td><td class="n">европейская, итальянская, суши</td></tr><tr><td class="n">Ассорти шашлыков</td><td class="n">7 400</td><td class="n">7 400</td><td class="n">6 900</td><td class="n">6 000</td><td class="n">3 900</td><td class="n">нет</td></tr><tr><td class="n">Шеф</td><td>Грант Солоян (бренд-шеф сети)</td><td class="n">Грант</td><td>Бен Гонсалвищ + Грант</td><td class="n">не назван</td><td class="n">не назван</td><td class="n">Сергей Колодезнев</td></tr><tr><td class="n">Подписчиков в Instagram</td><td class="n">15 163</td><td class="n">2 132</td><td class="n">1 890</td><td class="n">7 870</td><td class="n">4 224</td><td class="n">2 636</td></tr><tr><td>Постов за 90 дней</td><td class="n">33</td><td class="n">25</td><td class="n">12</td><td class="n">5</td><td class="n">4</td><td class="n">88</td></tr><tr><td class="n">Медиана просмотров</td><td class="n">17 923</td><td class="n">2 569</td><td class="n">2 458</td><td class="n">1 229 (год)</td><td class="n">703 (год)</td><td class="n">480</td></tr><tr><td>Яндекс (оценка · оценок)</td><td>4,7 · 2 372</td><td class="n">5,0 · 438</td><td class="n">4,7 · 766</td><td>4,5 · 1 515</td><td>4,8 · 1 308</td><td>4,7 · 2 318</td></tr><tr><td>2ГИС (оценка · оценок)</td><td class="n">4,9 · 95</td><td class="n">3,0 · 13</td><td>«Seasons» 4,7 · 16</td><td class="n">4,5 · 51</td><td class="n">4,2 · 24</td><td class="n">4,9 · 380</td></tr><tr><td class="n">Актуальные</td><td>промо 2026, гости 2022</td><td class="n">свежие, 2026</td><td class="n">нет</td><td class="n">2020-2023</td><td class="n">2019-2021</td><td class="n">меню 11.2026</td></tr></tbody></table></div></div></div></section><section id="cheremushki"><div class="wrap"><div class="section-head"><span class="eyebrow">02</span><h2>Черёмушки</h2><p class="slead">Главная площадка праздников и концертов сети.</p></div><div class="rest-head"><span>Долина 5165 · флагман</span><span>ТРЦ РИО</span><span>армянская + мангал</span><span>с 2021</span></div><div class="card"><h3>Паспорт</h3><dl class="pp"><dt>Адрес</dt><dd>Большая Черёмушкинская, 1, ТРЦ РИО, 1 этаж, метро Академическая / Крымская</dd><dt>Телефон</dt><dd>+7 (966) 006-51-65, +7 (923) 999-09-09; банкеты Кристина +7 (929) 922-99-99</dd><dt>Часы</dt><dd>с воскресенья по четверг 12:00-00:00, в пятницу и субботу 12:00-01:00</dd><dt>Формат</dt><dd>караоке-ресторан, «главная локация для пышных торжеств». Зал 230 мест, терраса 40, танцпол, сцена с роялем, VIP на 15 (депозит от 50 000), открытая кухня, контактный бар, армянские ковры на стенах, панорамные окна на ночной город</dd><dt>Банкетный зал</dt><dd>открыт 18.10.2024: 60-70 за столами, свой бар, караоке, кальяны, экран, DJ; всего до 300 персон. С мая по сентябрь без депозита. Арт-отдел: артисты, DJ, декор, флористы, ведущие</dd><dt>Шеф</dt><dd>Грант Солоян, бренд-шеф сети, @hrant.chef</dd><dt>Средний чек</dt><dd>2 500 без напитков (Restoclub), 3 000 (Открытая кухня), «3 300 на двоих» (отзыв)</dd><dt>Акции</dt><dd>−20% будни 12-16, −10% в день рождения, живая музыка каждый день 19:00-00:00</dd></dl></div><div class="card"><h3>Меню</h3><ul class="pts"><li>Армянская основа + грузинские и европейские позиции (хачапури, чкмерули, паста, Цезарь). Меню от 10.10.2026.</li><li>Самое дорогое: <b>стерлядь на мангале 14 500</b> (1,8 кг, предзаказ), <b>ассорти шашлыков 7 400</b>, фруктовая корзина 6 200, <b>кюфта с аджаром 4 200</b> (предзаказ).</li><li>Только здесь: холодец (сезонный) 690, грибы на кеци, грибная похлёбка, карбонара, мякоть телятины 2 200, крылья.</li><li>Блюда с историей: «Кер у сус» = «Ешь и молчи» 950, тжвжик 890, ариса 790, путук 620, татар-бораки 650, гата 200, «Птичка по-армянски» 700.</li><li>Сезон хаша октябрь-март: <b>хаш 1 890</b> за 1 000 г.</li><li><b>Армянский сет</b> (09.2026): 10 блюд за 1 590, «первый и единственный в Москве». Ролик ведёт сам Грант.</li><li><b>Осеннее меню Гранта</b> (09-10.2026): ванахаш 780, панрхаш на двоих 1 680 (загадка из рилса на 66 тыс.), тартар 990, хачапури с лисичками 460, корюшка 950, кукуруза-хоровац 550, гранатовые напитки по 620.</li><li><b>Постное меню</b> 23.02-11.04.2026: 11 блюд, пасуц-толма 650, хумус с баклажаном 850, морковный торт 500.</li><li><b>Завтраки на веранде</b> 12-14: сет «блюдо + напиток» за 1 000.</li></ul><details class="menu"><summary>Меню целиком</summary><div class="mg"><b>Холодные закуски</b><p>Сациви 760 · сыры кавказские 1 290 · европейские 1 900 · мясное ассорти 1 490 · рыбное 2 900 · рулетики из баклажанов 780 · овощной букет 1 900 · мацони 520 · соления 990 · бастурма и суджук 1 300 · кавурма 1 400 · оливки 650 · зелень 750 · икра из баклажанов 450 · сельдь 580 · язык 880 · холодец 690 · тан 200/400</p></div><div class="mg"><b>Салаты</b><p>Капрезе 890 · с лососем и беби картофелем 980 · Цезарь с курицей 840 / с креветками 990 · табуле 690 · овощной 750 · рукола с креветками 1 200 · Тбилиси 850 · греческий 790 · мангал-салат 650 · хрустящие баклажаны с киноа 850 · с тёплой вырезкой 990</p></div><div class="mg"><b>Из печи</b><p>Хачапури по-аджарски 740 · по-мегрельски 850 · ламаджо 490/520 · пеновани 690 · пиде 680-900 · лаваш 180 · хлебная корзина 320</p></div><div class="mg"><b>Горячие закуски</b><p>Яичница от шефа 720 · долма 820 · грибы на кеци 620 · сулугуни в панировке 650 · гренки 240 · лобио 590 · хинкали 150, жареные 180</p></div><div class="mg"><b>Супы</b><p>Путук 620 · спас 590 · харчо 750 · авелук 640 · щавелевый 640 · борщ 750 · лапша 590 · солянка 850 · уха по-царски 950 · окрошка 480/860 · грибная похлёбка 650</p></div><div class="mg"><b>Паста</b><p>Гречневая лапша 650 · фетучини с лососем 1 250 · карбонара 950 · аришта с цыплёнком 590 / с кавурмой 950</p></div><div class="mg"><b>Основные</b><p>Татар-бораки 650 · чашушули 980 · жаркое по-еревански 740 · тжвжик 890 · кер у сус 950 · ариса 790 · чкмерули 1 400 · табака 1 200 · бефстроганов 1 250 · котлеты со шпинатом 750 · хашлама говядина 1 200 / ягнёнок 1 400 · кюфта 4 200</p></div><div class="mg"><b>Рыба</b><p>Дорадо 1 800 · сибас 1 800 · сёмга 1 900 · форель 4 900/кг · стерлядь 14 500</p></div><div class="mg"><b>Мангал</b><p>Люля с бастурмой и сыром 1 300 · люля ягнёнок 980 / телятина 850 / курица 820 · лаваш-кебаб 980 · мякоть телятины 2 200 · печень 740 · каре ягнёнка 1 900 · телятина на косточке 1 990 · бараньи яблочки 1 450 · семечки 990 · свиная шея 890 · рёбра 880 · индейка 790 · бедро 820 · крылья 680 · ассорти 7 400 · хачапури на мангале 800</p></div><div class="mg"><b>Гарниры и соусы</b><p>Гарниры 300-680 · соусы 170 за 50 г (аджика, наршараб, сацебели, ткемали, мацони с чесноком)</p></div><div class="mg"><b>Десерты</b><p>Гата 200 · наполеон 750 · три шоколада 600 · тирамису 600 · Птичка по-армянски 700 · чизкейк 600 · медовик 600 · фондан 600 · панна-котта 500 · фисташковый рулет 750 · мацони с вареньем 540 · фруктовая корзина 6 200</p></div></details></div><div class="card"><h3>Отзывы</h3><div class="facts"><div><b>4,7</b><span>Яндекс · 2 372 оценки · 953 отзыва</span></div><div><b>4,9</b><span>2ГИС · 95</span></div><div><b>9,6</b><span>Restoclub · 45</span></div><div><b>4,9</b><span>Zoon · 104</span></div></div><ul class="pts"><li>Яндекс дал значок «Хорошее место 2026». Google 4,0 (37 оценок).</li></ul><span class="sub2">Яндекс, что упоминают</span><ul class="pts"><li>Хорошо: еда 94% (700 упоминаний), персонал 86%, атмосфера 95%, живая музыка 85%, танцы 97%, банкет 88%.</li><li>Плохо: столы 32%, алкоголь 30%, вино 40%, кальян 50%, ожидание 61%, караоке 63%.</li><li>Отвечают на 45 из 50 видимых отзывов, без ответа остаются как раз 4 негативных.</li></ul><span class="sub2">Хвалят</span><ul class="pts"><li>Кухню: хинкали, хачапури, шах-плов, долма, оджахури, мясо.</li><li>Живую музыку, певицу Элину, обслуживание, дни рождения.</li></ul><span class="sub2">Жалуются</span><ul class="pts"><li>«Пока не заплатишь, не поют», громкая музыка, «перекос в этническую сторону».</li><li>Цены, особенно алкоголь: «цены стали кусаться».</li><li>Пересушенная и пересоленная баранина.</li><li>Просили часть чека переводом или наличными. Меню на сайте и в зале отличается.</li></ul><div class="qs"><p class="qt"><span class="qx">«Один из лучших кавказских ресторанов в Москве»</span><small>Яндекс</small></p><p class="qt"><span class="qx">«самый мой любимый ресторан из всех Армянских заведений Москвы»</span><small>Restoclub</small></p><p class="qt"><span class="qx">«Здесь самое вкусное хачапури в мире»</span><small>2ГИС</small></p><p class="qt"><span class="qx">«Карина и Адо проявили чудеса организации»</span><small>Яндекс, 21.09.2025</small></p><p class="qt"><span class="qx">«Пока не заплатишь, не поют»</span><small>Яндекс</small></p><p class="qt"><span class="qx">«попросили некоторую часть чека оплатить либо переводом, либо наличными»</span><small>Яндекс, 04.09.2025</small></p></div></div><div class="card"><h3>Артисты и события</h3><div class="tw "><table><thead><tr><th>Кто</th><th>Когда</th></tr></thead><tbody><tr><td>Геворг Малакян @gevorg_events, ведущий</td><td>Новый год 2027</td></tr><tr><td>SPARTI Band, кавер-бэнд из 5 человек</td><td>Новый год 2027</td></tr><tr><td>DJ GEV и BUMBATA, барабаны Арсен Бабалян, MC Karbeat</td><td>30.10, 04.12.2026, «Стихия»</td></tr><tr><td>Гагик Езакян, концерт по билетам</td><td>14.02.2026</td></tr><tr><td>Манвел Петросян и Элина @elin_eyvon, резиденты</td><td>2022-2026</td></tr><tr><td>Аркадий Думикян @arkadidumikyan, концерт с бэндом</td><td>9 марта и 6-8 мая 2022</td></tr><tr><td>Размик Амян, аншлаг, толпа, охрана</td><td>07-08.04.2022</td></tr><tr><td>Тимур Темиров, полный зал</td><td>14.02.2022</td></tr><tr><td>Лейла Тодадзе, у рояля</td><td>08.03.2022</td></tr><tr><td>Ансамбль Bravo Metehi</td><td>08.03.2022</td></tr><tr><td>ENER</td><td>13.02.2022</td></tr><tr><td>Андрей Мирзоян, шоумен</td><td>08.04.2022</td></tr></tbody></table></div><ul class="pts"><li><b>Новый год 2027:</b> ведущий Малакян, SPARTI Band, Дед Мороз и Снегурочка, аниматоры 22:00-02:00, DJ и after party, начало 22:00.</li><li><b>06.05.2022 предложение руки и сердца</b> на концерте: зал светит фонариками, ресторан поздравил «от имени ресторана» и вручил букет.</li><li>Организатор вечеров @kristikiki (Kiki): «как всегда организовала идеальный вечер».</li><li>Музыка в промо: Arkadi Dumikyan «COME TO ARMENIA».</li></ul></div><div class="card"><h3>Instagram @dolina5165</h3><div class="facts"><div><b>15 163</b><span>подписчиков</span></div><div><b>17 923</b><span>медиана 90 дней</span></div><div><b>1,5 млн</b><span>рекорд</span></div><div><b>33</b><span>поста за 90 дней</span></div></div><ul class="pts"><li>1,5 млн «Как попасть в солнечную Армению, не вылетая из Москвы» (19.02.2024).</li><li>417 тыс. сценка у бара «до которого часа работаете?», «чувство юмора наших сотрудников» (05.2026, 769 комментариев).</li><li>66 тыс. «Угадаете название? Только армяне знают» (панрхаш). 45 тыс. День Матери. 43 тыс. «где спрятался не армянин». 39 тыс. Размик Амян.</li><li>Коллаборации: @shiloyan 206 633, @dandyden 145 749 (407 комментариев), @poly.skv 22 738. Розыгрыш с @kyankstore: 1 899 комментариев.</li><li>Гостевые сторис только 2022 года, дальше одно промо.</li></ul></div><div class="card"><h3>Люди и интерьер</h3><ul class="pts"><li>Персонал из отзывов: администратор Олеся, официанты Карина, Адо, Аэлита, Никита, Анастасия, Анна, Юрий, Дима; Оксана, Любовь; менеджер банкетов Нина; кальянщица Мира («настоящий мастер своего дела»).</li><li>Интерьер: тёмный лофт, зелёные бархатные диваны-ракушки, хрустальные кольцевые люстры, паркет ёлочкой, классический зал с честерфилдами, тёмная караоке-зона, мангал с витриной шампуров виден из зала. Подача: гранёные бокалы, глиняные миски, ковры-килимы вместо скатерти.</li></ul></div></div></section><section id="avenue"><div class="wrap"><div class="section-head"><span class="eyebrow">03</span><h2>Авеню Север</h2><p class="slead">Самая живая по сторис, армянский дизайн-проект.</p></div><div class="rest-head"><span>Долина 5165 · Селигерская</span><span>ТЦ Авеню Север</span><span>открыта 17.05.2026</span></div><div class="card"><h3>Паспорт</h3><dl class="pp"><dt>Адрес</dt><dd>Коровинское шоссе, 2, ТРЦ Avenue Sever, 1 этаж, метро Селигерская. В Instagram «Долина 5165 Селигерская»</dd><dt>Телефон</dt><dd>+7 (919) 995-51-65</dd><dt>Часы</dt><dd>с воскресенья по четверг 11:00-00:00, в пятницу и субботу 11:00-01:00</dd><dt>Открытие</dt><dd>гости с 29.04, официально 17.05.2026 (на сайте «~16.04»)</dd><dt>Формат</dt><dd>армянский дизайн-проект: ковры и килимы, армянский алфавит на колоннах, золотая стена с орнаментом, гранатовые деревья, сцена со светящимся кольцом и LED-экранами, есть VIP-комната</dd><dt>Фишки</dt><dd><b>туалет целиком в коврах</b> (самое снимаемое место), <b>карта лояльности в Wallet</b> с 1 000 бонусами (на сайте с 24.08.2026, в сторис с 14.09.2026; процент начисления нигде не указан), −20% будни 12-16, −10% в день рождения</dd></dl></div><div class="card"><h3>Меню</h3><ul class="pts"><li>Тот же шаблон, что у Черёмушек, но дешевле почти везде: горячее на 10-30% (бефстроганов 890 против 1 250, чкмерули 1 150 против 1 400, хашлама 850 против 1 200).</li><li>Нет на Черёмушках: <b>завтраки 12-14</b> (глазунья с кабачками 580, омлет 720, блины с лососем 680, клаб-сэндвич 850, брускетта 750), хачапури по-имеретински 820, пельмени 590, ризотто с белыми 850, стейк лосося в сливочно-икорном соусе 1 980, хашлама из форели 4 900, говяжья вырезка на мангале 1 690.</li><li>Банкетные блюда заранее: стерлядь 14 000, кюфта 4 200, хашлама из форели 4 900.</li><li>Хинкали 130-150 за штукууку, ассорти шашлыков 7 400, хаш 1 890, фруктовая корзина 4 900.</li><li>Нет: холодца, грибов на кеци, грибной похлёбки, карбонары, крыльев.</li><li>Дороже, чем на Черёмушках: пеновани 890 (690), греческий 850 (790), зелень 890 (750), индейка 840 (790), фондан 650 (600), фри 390 (350), хлебная корзина 350 (320), лепёшка 160 (150), мацони с вареньем 550 (540).</li></ul><details class="menu"><summary>Меню целиком</summary><div class="mg"><b>Холодные закуски</b><p>Сациви 750 · кавказские сыры 1 150 · мясное ассорти 1 450 · рыбное 2 900 · мацони 450 · кавурма 1 200 · зелень 890 · икра из баклажанов 420 · язык 850 · тан 300/600</p></div><div class="mg"><b>Салаты</b><p>Капрезе 850 · с лососем 750 · Цезарь 750 / 950 · табуле 580 · овощной 680 · Тбилиси 750 · греческий 850 · баклажаны с киноа 780</p></div><div class="mg"><b>Из печи</b><p>Аджарский 730 · мегрельский 820 · имеретинский 820 · ламаджо 480/490 · пеновани 890 · пиде 460-860</p></div><div class="mg"><b>Супы</b><p>Путук 650 · спас 550 · харчо 650 · авелук 620 · борщ 700 · солянка 670 · уха 790</p></div><div class="mg"><b>Основные</b><p>Чашушули 790 · жаркое 690 · тжвжик 850 · кер у сус 900 · ариса 620 · чкмерули 1 150 · табака 990 · бефстроганов 890 · хашлама 850 / 1 200</p></div><div class="mg"><b>Рыба</b><p>Дорадо 1 690 · сибас 1 650 · сёмга 1 690 · стейк лосося 1 980 · форель 4 900/кг</p></div><div class="mg"><b>Мангал</b><p>Люля с бастурмой 1 200 · люля 750-980 · вырезка 1 690 · печень 690 · каре 1 650 · телятина на косточке 1 790 · яблочки 1 300 · семечки 890 · шея 850 · рёбра 790 · ассорти 7 400</p></div><div class="mg"><b>Десерты</b><p>Наполеон 650 · тирамису 490 · Птичка 550 · чизкейк 590 · фондан 650 · фруктовая корзина 4 900</p></div></details></div><div class="card"><h3>Отзывы</h3><div class="facts"><div><b>5,0</b><span>Яндекс · 438 · 406 отзывов</span></div><div><b>3,0</b><span>2ГИС · 13, половина негатив</span></div><div><b>97%</b><span>интерьер на Яндексе</span></div><div><b>79%</b><span>хороших отзывов про ожидание, лучшее в сети</span></div></div><span class="sub2">Хвалят</span><ul class="pts"><li>Интерьер («напоминает дом Ким Кардашьян»), хинкали 94% («такие вкусные хинкали надо ещё поискать в Москве»), ламаджо, шашлык, хаш.</li><li>Менеджера <b>Мирана</b> (главный герой отзывов, хвалят за банкеты), певца Айказа.</li><li>Свадьба на 20 человек в VIP, компании по 25 человек.</li></ul><span class="sub2">Жалуются</span><ul class="pts"><li>Громкая музыка: 5 из 50 («жирнющий минус, который перечёркивает всё»).</li><li>Вино 6 700 за Шардоне, «цена которому от силы 1 500».</li><li>Менеджер уронил жирную вилку на сумку гостьи (08.11), забыли заказ на 40 минут, посторонний предмет в салате, «всё солёное».</li><li>Предоплату 50% за банкет не учли, остаток просили наличными (2ГИС). Днём «народу очень мало».</li><li>Возможная накрутка: 27 сентября шесть однотипных коротких похвал подряд.</li></ul><div class="qs"><p class="qt"><span class="qx">«Кухня - просто восторг, из всей сетки… здесь - лучшая!»</span><small>Яндекс, 16 августа</small></p><p class="qt"><span class="qx">«мы будем приходить сюда раз в неделю!»</span><small>Яндекс, 12 сентября</small></p><p class="qt"><span class="qx">«Певцы красиво поют, но ОЧЕНЬ СИЛЬНО ГРОМКО!!!»</span><small>Яндекс, 25 апреля</small></p><p class="qt"><span class="qx">«сидишь как в пещере, очень большие столы и шумно»</span><small>Яндекс, 22 июня</small></p><p class="qt"><span class="qx">«у ребят либо круто и на высшем уровне либо никак»</span><small>@melya_mkrtchyan, сторис</small></p><p class="qt"><span class="qx">«Женгял, конечно, течет по венам. Но за ламаджо… Я готова драться!!»</span><small>гостья, сторис</small></p></div></div><div class="card"><h3>Артисты и события</h3><ul class="pts"><li><b>Айказ Базумян</b> @haykaz_bazumyan, ведущий и певец: 25.05, 01.06, 08.06.2026, ходит с микрофоном по танцполу.</li><li><b>Теймина Саргсян</b>, дуэт с Айказом 25.05.2026.</li><li>Певица <b>Сусик</b> (по отзывам) и резидентная певица в чёрном кружевном платье, «живая музыка каждый день с 19:00».</li><li>Армянский народный ансамбль в бордовых чохах на открытии, перкуссионист с дхолом, клавишник.</li><li><b>Открытие 17.05.2026:</b> красная лента на сцене, ансамбль, телега-фуршет, фотозона из килимов, подарочные корзинки с гранатом и вареньем, полная посадка.</li><li>Гости открытия: Саак Мкртчян, Kiki @kristikiki, менеджер блогеров Меля Мкртчян, ASRYAN PRODUCTION, ведущий-DJ Вардан Галустян, Нелли Галстян, певица Елена Иланг (гостья 15.06).</li><li><b>Новый год 2027:</b> Brand Band, ведущая Ирина Руза, DJ LITTO, Дед Мороз, «гастрономия от Гранта Солояна, игристое от шеф-бармена Егора Серого». Сбор 20:00.</li><li>Девичники, дни рождения, танцевальные банкеты на 20-30 человек.</li></ul></div><div class="card"><h3>Instagram @dolina5165.avenue</h3><div class="facts"><div><b>2 132</b><span>подписчика</span></div><div><b>2 569</b><span>медиана 90 дней</span></div><div><b>21 359</b><span>свой рекорд</span></div><div><b>154 612</b><span>у блогера</span></div></div><ul class="pts"><li>Обзоры блогеров в 5-7 раз сильнее своих роликов: @clipbaker 154 612, @iusup.of 116 164 («вершина Арарата»), @dianapatashyan 59 153, @ofa_abeluni 37 097.</li><li>На экранах в зале крутится реклама ресторанного комплекса DOM в Сочи (закрыт в мае).</li></ul></div><div class="card"><h3>Люди</h3><ul class="pts"><li>Менеджер Миран; администраторы Ангелина и Светлана; официанты Юлия, Соня, Амир, Аргишти, Саман, Дмитрий, Фарух, Сабина.</li><li>Форма: бежевая с «ДОЛИНА» на спине. Торт выносят коридором с хлопками и бенгальскими огнями.</li></ul></div></div></section><section id="ami"><div class="wrap"><div class="section-head"><span class="eyebrow">04</span><h2>Аминьевская</h2><p class="slead">Самая новая, бывший Seasons.</p></div><div class="rest-head"><span>Долина 5165 · Квартал Вест</span><span>Квартал Вест</span><span>с 22.10.2026</span></div><div class="card"><h3>Паспорт</h3><dl class="pp"><dt>Адрес</dt><dd>Аминьевское шоссе, 6, комплекс Квартал Вест, 1 этаж</dd><dt>Телефон</dt><dd>+7 (495) 542-44-44 (бывший номер Seasons), +7 (915) 005-51-65</dd><dt>Часы</dt><dd>с воскресенья по четверг 12:00-00:00, в пятницу и субботу 12:00-01:00</dd><dt>История</dt><dd>Seasons Аминьевское с ~ноября 2022 (шеф Бен, шеф-кондитер Валентина Щербакова, караоке, «лимонный интерьер»). 06.10.2026 объявили ребрендинг, 22.10 открыли «Долину», праздник открытия ~23.11</dd><dt>Шеф</dt><dd><b>Бен Гонсалвищ</b> (шеф Seasons с ~2022, остался) + бренд-шеф Грант</dd><dt>Формат</dt><dd>VIP-зал, живая музыка каждый вечер, ковры с армянскими узорами, терраса; −10% именинникам, лояльность 1 000 бонусов, завтраки 12-14</dd><dt>Средний чек</dt><dd>при Seasons 4 500 без напитков</dd></dl></div><div class="card"><h3>Меню</h3><ul class="pts"><li>Армянское и мангал по ценам Черёмушек, ассорти шашлыков дешевле: <b>6 900</b>. Хаш 1 890, кер у сус 950, долма 790, Цезарь 980.</li><li>От Seasons остался раздел <b>«Европейские блюда»</b>, которого нет в других «Долинах»: <b>фаланга камчатского краба 3 950</b>, рулетики из тунца 2 250, буррата 1 450, вителло тоннато 1 550, мидии 1 950, телячьи щёчки 1 580, гребешок 1 650, салат с гусем 1 180, брускетты.</li><li>Только здесь: режан 590, спаржа 1 950, орзо и спагетти с морепродуктами, ризотто с белыми грибами.</li><li>Европейские блюда здесь дешевле, чем в Seasons на Ленинском, на 140-300 ₽.</li><li>Нестыковка: в ролике официант говорит «холодец мы не готовим», а на сайте холодец 690.</li></ul></div><div class="card"><h3>Отзывы</h3><div class="facts"><div><b>4,7</b><span>Яндекс · 766 · 443 (карточка от Seasons)</span></div><div><b>53%</b><span>хороших отзывов про ожидание, худшее в сети</span></div><div><b>9,0</b><span>Restoclub, ещё «Seasons»</span></div><div><b>4,7</b><span>2ГИС, ещё «Seasons»</span></div></div><ul class="pts"><li>Рейтинг на Яндексе набран в основном при Seasons. В 2ГИС, Zoon и Restoclub точка до сих пор числится как Seasons.</li><li>Отзывы «Долины» с ноября все хорошие: шашлыки и люля, хаш, хинкали, VIP-зал, день рождения, интерьер, терраса, десерты.</li><li>Минусы времён Seasons: ожидание 1,5 часа 14 февраля, курили хостес и на веранде.</li><li>Одни и те же авторы ходят и в Seasons, и на Аминьевское.</li></ul><div class="qs"><p class="qt"><span class="qx">«Лучшая кавказская кухня, которую я пробовала за последнее время!»</span><small>Яндекс</small></p><p class="qt"><span class="qx">«Цены просто супер для такого качества»</span><small>Яндекс</small></p><p class="qt"><span class="qx">«Хотели в сизонс, попали в чудную Долину)))»</span><small>Яндекс, 8 ноября</small></p><p class="qt"><span class="qx">«Еда очень вкусная, особенно хинкали»</span><small>Яндекс, 4 декабря</small></p></div></div><div class="card"><h3>Instagram @dolina5165.amy</h3><div class="facts"><div><b>1 890</b><span>подписчиков</span></div><div><b>2 458</b><span>медиана 90 дней</span></div><div><b>17 252</b><span>рекорд: сценка про хаш</span></div><div><b>17</b><span>постов с 01.07.2026</span></div></div><ul class="pts"><li>Лучшее: сценка официанта Михаила про холодец и хаш 17 тыс., сезон хаша 12,7 тыс., «Дорогие армяне, как будем объяснять?» про ламаджо 3,7 тыс.</li><li>Коллаборации: @dandyden 50 166, @pashashamilov001 4 309.</li><li>Актуальных нет.</li></ul></div><div class="card"><h3>Люди</h3><ul class="pts"><li>Управляющий <b>Тимур</b> (был и при Seasons), менеджер и официант Даниил (рассказывал гостям про акцию Tashir Estate), официанты <b>Михаил</b>, Гари, Егор, Юлия; при Seasons менеджер Аман.</li><li>На 09.12 здесь планировали съёмку: обзоры с Беном и Грантом, блицы, вопросы.</li></ul></div></div></section><section id="dmitrovka"><div class="wrap"><div class="section-head"><span class="eyebrow">05</span><h2>Дмитровка</h2><p class="slead">Старейшая, 11 лет 12 декабря.</p></div><div class="rest-head"><span>Долина Солнца</span><span>ТРЦ РИО</span><span>с 2015</span></div><div class="card"><h3>Паспорт</h3><dl class="pp"><dt>Адрес</dt><dd>Дмитровское шоссе, 163А, корпус 1, ТРЦ РИО, 1 этаж</dd><dt>Телефон</dt><dd>+7 (977) 355-80-88</dd><dt>Часы</dt><dd>будни 12:00-00:00, выходные 11:00-00:00</dd><dt>С какого года</dt><dd>декабрь 2015. <b>12.12.2026 исполняется 11 лет</b>: живая музыка, ведущий, Nur Dance, розыгрыш; акция «11 лет, 11 позиций со скидкой 30%» 7-13 декабря</dd><dt>Формат</dt><dd>«частичка великого Еревана в Москве», два этажа, открытая мангальная зона, летняя терраса, кальяны, живая музыка вечером. Бочки-светильники со звёздами, окно-«солнце», деревянная лестница, зелёная плитка</dd><dt>Средний чек</dt><dd>1 500-2 000 (Яндекс)</dd><dt>Шеф</dt><dd>сейчас не назван («настоящий волшебник»). В статье 2017 года про «Долину Солнца» в ТРЦ РИО шеф Армен Балагёзян (раньше «Капитан Флинт»), но какой именно РИО, в статье не сказано</dd></dl></div><div class="card"><h3>Меню</h3><ul class="pts"><li>Своё меню «Долины Солнца» (как у Коломны), дешевле Черёмушек по всему, кроме хаша (1 890 везде).</li><li>Ассорти шашлыков 6 000, кер у сус 920, долма 740/750, Цезарь 650, аджарский 620, Птичка 550, наполеон 550, хинкали 390-450 за порцию.</li><li>Своё: пхали 640, аджапсандал 460, салат «Ереван» 790, Цезарь с лососем 1 250, оливье с ростбифом 620, кутабы 450-640, долма из баранины 750, яичница с бастурмой 850, жульены 450, оджахури 780, кучмачи 790, чанахи 1 250, стейк-медальон 2 400, филе-миньон 2 550, вырезка по-армянски 1 750, каре телятины 1 700, стейк лосося 2 300, штрудель 650, мильфей 900, пахлава 400.</li><li>Детское меню (09.2025): наггетсы 420, пельмени 270, котлеты с пюре 420, карбонара с курицей 450, борщ 450.</li><li>Печатного меню с ценами в актуальных нет ни за один год: только фото блюд, опросы («Бастурма или суджук») и викторины.</li></ul></div><div class="card"><h3>Отзывы</h3><div class="facts"><div><b>4,5</b><span>Яндекс, самый низкий в сети · 1 515 оценок</span></div><div><b>24%</b><span>негатива по выборке</span></div><div><b>4,5</b><span>2ГИС · 51</span></div><div><b>2020</b><span>последний ответ в 2ГИС</span></div></div><span class="sub2">Хвалят</span><ul class="pts"><li>«Цены как в кафе», «персонал почти с самого открытия старый», «истинно армянское гостеприимство».</li><li>Шашлык с хрустящей корочкой, харчо, пахлава, хачапури. Мероприятия 96%, атмосфера 92%.</li><li>Официант Абубакар. Двое называют место грузинским («Грузия на максималках»).</li><li>Яндекс по темам: мероприятия 96%, атмосфера 92%, еда 90%, персонал 81%, музыка 78% хороших. Хуже всего: помещение 29%, алкоголь 36%, столы 39%.</li></ul><span class="sub2">Жалуются</span><ul class="pts"><li>«У вас ледник, особенно зимой», нехватка розеток, «усталость помещения» (помещение 29% хорошо).</li><li>Пересол, разварившиеся хинкали, перепутали заказ (свинина вместо говядины, паста с курицей вместо бекона), один раз кончилось мясо, одно отравление.</li><li>Громкая музыка, кальянный дым в зале при детях, сервисный сбор.</li><li>Неприветливые и «грустные» официанты, администратор Екатерина «ничего не сделала для решения проблемы».</li></ul><div class="qs"><p class="qt"><span class="qx">«стильный интерьер без излишеств, спокойная атмосфера и очень комфортный сервис»</span><small>Яндекс, 26 сентября</small></p><p class="qt"><span class="qx">«Вкусно готовят ! Живая музыка на армянском языке.»</span><small>Яндекс, 11 августа</small></p><p class="qt"><span class="qx">«У вас ледник, особенно зимой.»</span><small>Яндекс, 24.12.2025</small></p><p class="qt"><span class="qx">«Это, в конце концов, не диско бар, а ресторан, где люди едят.»</span><small>2ГИС</small></p></div></div><div class="card"><h3>Артисты и события</h3><div class="tw "><table><thead><tr><th>Кто</th><th>Когда</th></tr></thead><tbody><tr><td>Ash Mkhitaryan @ash_mkhitaryan, постоянный певец-ведущий</td><td>07.2020 - 04.2023</td></tr><tr><td>Aharon Alchangyan</td><td>4 раза, 07-12.2020</td></tr><tr><td>Залина Бойко</td><td>09.2020</td></tr><tr><td>Султан Ураган, «наши звёздные гости»</td><td>19.09.2020</td></tr><tr><td>Ваграм Вазян</td><td>13.12.2021</td></tr><tr><td>Аркадий Думикян, гость</td><td>02.02.2022</td></tr><tr><td>Дудукист Арутюн Хачатрян</td><td>15.02.2022</td></tr><tr><td>Рач Мартиросян, «Любимый ресторан»</td><td>26.09.2022</td></tr><tr><td>Скрипач Гарник Ованнисян</td><td>28.05.2023</td></tr><tr><td>Ведущий Давид Габриелян @davoofficial</td><td>09.06.2023</td></tr></tbody></table></div><ul class="pts"><li><b>Дни рождения ресторана</b> каждый декабрь: розыгрыш из бокса (авторский кальян, коктейль, сертификаты на 3 000), торт режут в зале, зал поёт хором.</li><li><b>Шоу под каждый праздник</b> 2021-2023: Новый год с Дедом Морозом за светящимися барабанами и горкой шампанского с сухим льдом; 14.02 бальники и латина; 23.02 карнавал в перьях и гоу-гоу; 8.03 скрипач у каждого стола и лезгинка; восточные танцовщицы со свечами на голове; бармен-флейрщик; ансамбли в черкесках.</li><li><b>Бесплатный детский кулинарный мастер-класс</b> по воскресеньям 15-17: дети сами делают хачапури, ведёт аниматор, обычно 3-8 детей (2019-2022).</li><li><b>Научное шоу с жидким азотом</b> для детей 01.06.2023, мороженое из азота.</li><li>Сейчас всего этого в ленте не видно: 5 постов за 90 дней.</li></ul></div><div class="card"><h3>Instagram @dolina_solnca_rest</h3><div class="facts"><div><b>7 870</b><span>подписчиков</span></div><div><b>5</b><span>постов за 90 дней</span></div><div><b>1 229</b><span>медиана за год</span></div><div><b>19 904</b><span>рекорд года</span></div></div><ul class="pts"><li>Лучшее 2026: «терпения управляющей Фариде» 19 904, «Дорогие армяне, было же?» 13 625, юмор с @aramarat 4 643.</li><li>Альбом «Мы» (01.2026): гость ест долму руками под голос оператора, подпись «Мечта: сниматься с армянскими блюдами».</li></ul></div><div class="card"><h3>Люди</h3><ul class="pts"><li>Управляющая Фарида, администратор Екатерина, официанты Абубакар и Кристина, повар Сусанна.</li><li>Фото коллектива из 7 человек на лестнице (2023): «Дружный коллектив ресторана «Долина Солнца» приглашает Вас в гости».</li></ul></div></div></section><section id="kolomna"><div class="wrap"><div class="section-head"><span class="eyebrow">06</span><h2>Коломна</h2><p class="slead">Выпала из сети, ресторан-дискотека.</p></div><div class="rest-head"><span>Долина Солнца</span><span>ТРЦ РИО Коломна</span><span>с 2016</span></div><div class="card"><h3>Паспорт</h3><dl class="pp"><dt>Адрес</dt><dd>Коломна, Октябрьской Революции, 362, ТРЦ РИО, 1 этаж</dd><dt>Телефон</dt><dd>+7 (4966) 16-98-98, ежедневно 11:00-00:00</dd><dt>С какого года</dt><dd>2016</dd><dt>Формат</dt><dd>по видео ресторан-дискотека для 40-60+: ведущий с конкурсами, DJ, диско-шар, живой вокал, встречи выпускников, детские праздники с ростовыми куклами, банкеты на 80-100 человек. Интерьер «пещера»: искусственный камень, арки с синим неоном, лоза, кованые люстры</dd><dt>Что выпало</dt><dd>нет в Telegram, нет банкетов и акций на сайте, актуальные 2019-2021, 4 поста за 90 дней</dd><dt>Доставка</dt><dd>в Яндекс-профиле ведёт на «Али-Баба» (eda.yandex.ru/Kolomna/r/ali_baba)</dd></dl></div><div class="card"><h3>Меню</h3><ul class="pts"><li>Самые низкие цены в сети, вдвое ниже Москвы. Ассорти шашлыков 3 900, кер у сус 530, долма 480, Цезарь 490, аджарский 450, наполеон фирменный 550.</li><li><b>Хаш 1 000 «в полном наборе: 50 мл водки, сушёный лаваш, чесночный соус, редис и солёный перец»</b>.</li><li>Только здесь: ассорти сала 450, салат «Долина Солнца» 530, шурпа 650, 5 пицц, хачапури по-тбилисски, котлета по-киевски, бараньи рёбра на доске 970, <b>садж 2 900</b>, шаурма на углях 370, перепёлка 720, люля с острым перцем 750, закуски к пиву («Карамба», «Граф Калиостро»), пирожные «Шоколадная бомба», «Сент-Оноре».</li><li>В актуальных меню 2021 года: в 1,5-3,7 раза дешевле нынешних Черёмушек (мякоть телятины 600 против 2 200).</li><li>Детское меню 2019: «Оливьешка» 120, «Хрум-Хрум» 150, коктейль «Босс-молокосос» 150, мороженое «Холодное сердце» 100.</li></ul></div><div class="card"><h3>Отзывы</h3><div class="facts"><div><b>4,8</b><span>Яндекс · 1 308 оценок · 559 отзывов</span></div><div><b>~16 из 50</b><span>жалоб, больше всех</span></div><div><b>4,2</b><span>2ГИС · 24</span></div><div><b>3,4</b><span>Zoon · 61</span></div></div><span class="sub2">Хвалят</span><ul class="pts"><li>«Вкусная еда по адекватному прайсу», «лучшее исполнение мясных блюд в Коломне», «лучшие хинкали в городе».</li><li>Место есть всегда, даже когда в центре всё занято. Живая музыка 93%, борщ 91%.</li></ul><span class="sub2">Жалуются</span><ul class="pts"><li><b>Принудительные чаевые 10%</b>, наличными или переводом.</li><li>Доставка (39%): волос в фри, «доставка была ужасной», «враньё и хамство».</li><li>Долгий мангал при пустом зале, «горелый шашлык», холод.</li><li>«Репертуар только для 60+», «атмосфера из 90-х», устаревший интерьер.</li><li>Официант Рзаев Шах (две жалобы).</li></ul><div class="qs"><p class="qt"><span class="qx">«Отличное место по соотношению цена-качество.»</span><small>Яндекс, 27 мая</small></p><p class="qt"><span class="qx">«принудительные чаевые 10%, которые включают в счёт»</span><small>Яндекс, 16.11.2025</small></p><p class="qt"><span class="qx">«Отвратительный репертуар музыки, только для 60+.»</span><small>Яндекс, 9 марта</small></p><p class="qt"><span class="qx">«Я обожрался (по другому не сказать) как в последний раз!… 10 звёзд из 5!»</span><small>Яндекс, 01.09.2025</small></p></div></div><div class="card"><h3>Артисты и события</h3><ul class="pts"><li>Постоянный ведущий без имени (бородатый, чёрный пиджак, белые кроссовки): «всем привет в ресторане Долина Солнца, вас сегодня ждёт день встречи выпускников… живая музыка, супер дискотека от диджея… море призов».</li><li>Встреча выпускников 06.02.2021, 23.02, 8.03, детские праздники с Босс-молокососом и LOL, банкет на 80-100 человек (26.08.2020).</li><li>Акции 2019: −20% будни 12-16, шоу мыльных пузырей 1 июня, «шок-цена на горячительные».</li><li>Гуляют до утра: сторис выкладывали в 03:30 и 06:40. Обычная пятница полупустая.</li><li>Артистов по именам нет ни одного.</li></ul></div><div class="card"><h3>Instagram @dolina_solnca_kolomna</h3><div class="facts"><div><b>4 224</b><span>подписчика</span></div><div><b>4</b><span>поста за 90 дней</span></div><div><b>703</b><span>медиана за год</span></div><div><b>20 149</b><span>блогер @evgeshasay</span></div></div><ul class="pts"><li>Коллаборация с @evgeshasay (18.10.2026) дала 20 149, в 20 раз выше медианы точки.</li><li>Сотрудники лицом в кадр не попадают ни разу, повара только руками.</li></ul></div><div class="card"><h3>Люди</h3><ul class="pts"><li>Администраторы Валентина и Азат, официантки Карина, Сабрина, Дина, официант Рзаев Шах.</li></ul></div></div></section><section id="seasons"><div class="wrap"><div class="section-head"><span class="eyebrow">07</span><h2>Seasons Ленинский</h2><p class="slead">Европейская кухня, другая аудитория.</p></div><div class="rest-head"><span>Seasons</span><span>ТРЦ РИО</span><span>европейская</span></div><div class="card"><h3>Паспорт</h3><dl class="pp"><dt>Адрес</dt><dd>Ленинский проспект, 109, ТРЦ РИО, метро Проспект Вернадского</dd><dt>Телефон</dt><dd>бронь +7 (499) 271-97-07, банкеты +7 (958) 640-51-51, кондитер Айжан +7 (926) 264-47-42</dd><dt>Часы</dt><dd>будни 11:00-00:00, выходные 12:00-00:00; Сладкая лавка 10-22</dd><dt>Формат</dt><dd>«ресторан авторской кухни», «крупнейший ресторан юго-запада»: 1 000+ м², открытая кухня, аквариум с устрицами и крабами, панорамные окна, веранда, зал 150, VIP 10-20, суши-бар, пекарня</dd><dt>Шеф</dt><dd><b>Сергей Колодезнев</b> с 10.2026 (ЮГ22, Ginza Project, «Времена года», «Облака», Bontempi, Local Band); шеф-кондитер Айжан</dd><dt>Программа</dt><dd>DJ по четвергам и пятницам 19-22, детская анимация в субботу и воскресенье 14-17, −20% будни 13-16, выпечка −50% с 21 до 22. <b>Новогодней программы нет</b></dd><dt>Правила</dt><dd>от 6 человек предоплата 30% и сервисный сбор 10%; после банкета от 150 000 карта на 12%; запрещены «Мафия», «Крокодил» и настольные игры; животные до 8 кг в переноске; профессиональная съёмка только с письменного разрешения администрации</dd><dt>Средний чек</dt><dd>3 200 без напитков (Restoclub)</dd></dl></div><div class="card"><h3>Меню (обновлено в ноябре 2026)</h3><ul class="pts"><li>Европейская и итальянская кухня, суши и raw bar. Армянского почти нет: спас 650, долма 890, мегрельский 890, табака 1 760.</li><li>Мясо Мираторг за 100 г: <b>ти-бон на вулканическом камне 2 350</b>, рибай 1 900, каре 1 750, миньон 1 680.</li><li>Рыба: чилийский сибас 2 940/100 г, фаланга краба 3 950/100 г, соте из морепродуктов на двоих 4 600, лосось с молекулярной икрой 2 350.</li><li><b>Chef's Special:</b> чёрные спагетти с крабом фламбе с коньяком 3 120, медальоны с соусом из фуа-гра 2 670, палтус по-сицилийски 2 630, утка конфи 1 270, «Птичка по-армянски» 790.</li><li>Закуски: буррата 1 680, вителло тоннато 1 850, тартары 1 580-1 670, мясные деликатесы 5 870. Пицца 900-2 450, паста 1 140-1 860, том ям 1 580.</li><li>Суши: тако 460-590, татаки из сибаса 2 670, роллы 400-2 490.</li><li>Бар: авторские коктейли 750-1 000, свои настойки по 350 (сет из 6 за 2 000), своя комбуча 600, Hennessy XO 4 900 за 40 мл, Ararat Akhtamar 800.</li><li>Завтраки: английский 1 790, сырники 860. Торты на заказ от 5 000 за кг.</li></ul></div><div class="card"><h3>Отзывы</h3><div class="facts"><div><b>4,7</b><span>Яндекс · 2 318 · 1 063 · «Хорошее место 2026»</span></div><div><b>4,9</b><span>2ГИС · 380, ни одного минуса</span></div><div><b>9,8</b><span>Restoclub · 219</span></div><div><b>4,8</b><span>Zoon · 452</span></div></div><span class="sub2">Хвалят</span><ul class="pts"><li>Открытую кухню, детскую анимацию (93%), коктейли у стола, пасту в сырной голове, стейк на камне.</li><li>Официантов: Кристина («уже как родная»), Геннадий, Аида, Евгений, Пётр, Андрей, Александр.</li></ul><span class="sub2">Жалуются</span><ul class="pts"><li>Ожидание больше часа, «сервис просто отсутствует».</li><li>Цены: «буррата 1 690 в убогой подаче», «23 тысячи на троих за скромный ужин».</li><li>«Оплата исключительно наличными», депозит и сбор 10%. Пересол, «кладут старое мясо».</li><li>Признаки накрутки: на Restoclub 10 отзывов ровно раз в 4 дня, все 10/10; в 2ГИС 23 ответа выложены одной пачкой 23.11.2026.</li></ul><div class="qs"><p class="qt"><span class="qx">«Паста в сырной голове просто топчик!»</span><small>Restoclub, осень 2026</small></p><p class="qt"><span class="qx">«Все блюда, которые мы пробовали, были безупречны.»</span><small>Яндекс, 30.12.2025</small></p><p class="qt"><span class="qx">«Сервис просто отсутствует. По полчаса ждали каждое блюдо.»</span><small>Яндекс, 02.11.2025</small></p><p class="qt"><span class="qx">«Счет 23 тыс на 3 человека за скромный ужин»</span><small>Яндекс, 16.09.2025</small></p></div></div><div class="card"><h3>Instagram @seasonsmoscow</h3><div class="facts"><div><b>2 636</b><span>подписчиков</span></div><div><b>88</b><span>постов за 90 дней</span></div><div><b>480</b><span>медиана</span></div><div><b>1 414</b><span>рекорд (2024)</span></div></div><ul class="pts"><li>Постит больше всех, но «блюдо + адрес» без людей не работает.</li><li>Коллаборация с @tashirestate (13.08.2024).</li><li>Декор в актуальных 2023 года: золотые люстры-цилиндры, пальмы, кресла с «ушами».</li></ul></div></div></section><section id="prices"><div class="wrap"><div class="section-head"><span class="eyebrow">08</span><h2>Сравнение цен</h2><p class="slead">Одни и те же блюда по точкам, ₽.</p></div><div class="card"><div class="tw wide"><table><thead><tr><th>Блюдо</th><th>Черёмушки</th><th>Дмитровка</th><th>Коломна</th><th>Авеню</th><th>Аминьевская</th></tr></thead><tbody><tr><td class="n">Хаш</td><td class="n">1 890</td><td class="n">1 890</td><td>1 000 (с водкой)</td><td class="n">1 890</td><td class="n">1 890</td></tr><tr><td class="n">Ассорти шашлыков</td><td class="n">7 400</td><td class="n">6 000</td><td class="n">3 900</td><td class="n">7 400</td><td class="n">6 900</td></tr><tr><td class="n">Кер у сус</td><td class="n">950</td><td class="n">920</td><td class="n">530</td><td class="n">900</td><td class="n">950</td></tr><tr><td class="n">Долма</td><td class="n">820</td><td class="n">740</td><td class="n">480</td><td class="n">780</td><td class="n">790</td></tr><tr><td class="n">Цезарь с курицей</td><td class="n">840</td><td class="n">650</td><td class="n">490</td><td class="n">750</td><td class="n">980</td></tr><tr><td class="n">Хачапури по-аджарски</td><td class="n">740</td><td class="n">620</td><td class="n">450</td><td class="n">730</td><td class="n">нет</td></tr><tr><td class="n">Баклажаны с киноа</td><td class="n">850</td><td class="n">750</td><td class="n">нет</td><td class="n">780</td><td class="n">850</td></tr><tr><td class="n">Птичка по-армянски</td><td class="n">700</td><td class="n">550</td><td class="n">нет</td><td class="n">550</td><td class="n">700</td></tr><tr><td class="n">Наполеон</td><td class="n">750</td><td class="n">550</td><td class="n">550</td><td class="n">650</td><td class="n">750</td></tr><tr><td class="n">Хинкали</td><td class="n">150-180 за штуку</td><td class="n">390-450</td><td class="n">280-350</td><td class="n">130-150 за штуку</td><td class="n">150-180 за штуку</td></tr></tbody></table></div></div></div></section><section id="common"><div class="wrap"><div class="section-head"><span class="eyebrow">09</span><h2>Общее и контент</h2></div><div class="card"><h3>Что общее у всей сети</h3><ul class="pts"><li><b>Все точки в торговых центрах</b>, почти все в ТРЦ РИО и Квартал Вест (объекты «Ташир»).</li><li><b>Одна армянская московская среда:</b> одни и те же гости, артисты и организаторы ходят по разным точкам (Kiki, Нелли Галстян, Саак Мкртчян, Аркадий Думикян).</li><li><b>Ядро ценности = праздник:</b> дни рождения, танцы на весь зал, живая музыка, мангал, хаш. Чаще всего благодарят официанта по имени.</li><li><b>Сквозные минусы:</b> громко, только армянская музыка, певцы поют за деньги; часть счёта наличными или переводом; 10% в счёт без спроса; дорогое вино; долго ждать.</li><li><b>Контент без лица.</b> Гамлета нет ни в одной сторис, ни в одном отзыве, ни в одной статье. Шеф Грант появляется только в промо.</li><li><b>Сезон хаша октябрь-март</b> во всех «Долинах», хаш 1 890 везде, кроме Коломны.</li><li><b>Telegram сети</b> (273 подписчика) молчит с 21.09.2026 и не знает про Аминьевскую и Коломну.</li><li>Всего на Яндексе по 6 точкам: 8 717 оценок и 4 101 отзыв.</li></ul></div><div class="card"><h3>Что заходит в контенте</h3><ul class="pts"><li>Короткие сценки с персоналом на 5-15 секунд с армянским юмором: 417 тыс., 20 тыс., 17 тыс., 13,6 тыс.</li><li>Атмосфера танцев под армянский трек с текстом-позиционированием: 1,5 млн.</li><li>Загадки и вовлечение («Угадаете название?», «где спрятался не армянин»): 66 тыс., 43 тыс.</li><li>Обзоры блогеров в коллаборации: 50-206 тыс.</li><li><b>Не работает:</b> меню, акции, афиши, «блюдо + адрес». У Seasons медиана 480, у Коломны 703.</li></ul></div></div></section><section id="artists"><div class="wrap"><div class="section-head"><span class="eyebrow">10</span><h2>Все артисты, ведущие, шоу</h2><p class="slead">Всё, что найдено по сторис, Telegram и сайтам.</p></div><div class="card"><h3>Резиденты и постоянные</h3><ul class="pts"><li>Манвел Петросян и Элина @elin_eyvon (Черёмушки), SPARTI Band, ведущий Геворг Малакян @gevorg_events.</li><li>Айказ Базумян @haykaz_bazumyan и певица Сусик (Авеню).</li><li>Ash Mkhitaryan @ash_mkhitaryan (Дмитровка 2020-2023).</li><li>Ведущий и DJ Вардан Галустян @vardanboroda.</li></ul></div><div class="card"><h3>Концерты и гости-артисты</h3><ul class="pts"><li>Аркадий Думикян @arkadidumikyan: концерты 2022, песня «COME TO ARMENIA» в промо сети, гость Дмитровки.</li><li>Размик Амян, Тимур Темиров, Гагик Езакян (14.02.2026), Лейла Тодадзе, Ваграм Вазян, Султан Ураган, Теймина Саргсян, ENER.</li><li>Aharon Alchangyan, Залина Бойко, Авраам Руссо, Eduardo Ross, ARAME, Alexandros, Елена Иланг (гостья).</li><li>Скрипачи Грачик Аванесян и Гарник Ованнисян, дудукист Арутюн Хачатрян, Саро Варданян и Arik.</li></ul></div><div class="card"><h3>Ведущие, DJ, шоу</h3><ul class="pts"><li>Давид Габриелян @davoofficial, Рач Мартиросян (гость), шоумен Андрей Мирзоян, Ирина Руза, DJ LITTO, DJ GEV и BUMBATA, барабаны Арсен Бабалян, MC Karbeat.</li><li>Ансамбли: Nur Dance, «Горцы», «Метехи», Bravo Metehi, Brand Band, ансамбли кавказского танца.</li><li>Шоу: восточные танцовщицы со свечами, бальники, научное шоу с азотом, бармены-флейрщики, горки шампанского с сухим льдом.</li></ul></div></div></section><section id="people"><div class="wrap"><div class="section-head"><span class="eyebrow">11</span><h2>Люди ресторанов</h2><p class="slead">По постам и отзывам.</p></div><div class="card"><div class="tw people"><table><thead><tr><th>Точка</th><th>Люди</th></tr></thead><tbody><tr><td>Сеть</td><td>бренд-шеф Грант Солоян @hrant.chef, шеф-бармен Егор Серый, банкеты Кристина</td></tr><tr><td>Черёмушки</td><td>администратор Олеся, официанты Карина, Адо, Аэлита, Никита, Анастасия, кальянщица Мира, менеджер банкетов Нина</td></tr><tr><td>Авеню</td><td>менеджер Миран, администраторы Ангелина и Светлана, официанты Юлия, Соня, Амир, Аргишти</td></tr><tr><td>Аминьевская</td><td>шеф Бен Гонсалвищ, управляющий Тимур, Даниил, официанты Михаил, Гари, Егор, Юлия</td></tr><tr><td>Дмитровка</td><td>управляющая Фарида, администратор Екатерина, официанты Абубакар, Кристина, повар Сусанна</td></tr><tr><td>Коломна</td><td>администраторы Валентина и Азат, официантки Карина, Сабрина, Дина</td></tr><tr><td>Seasons</td><td>шеф Сергей Колодезнев, шеф-кондитер Айжан, официантка Кристина</td></tr></tbody></table></div></div></div></section><section id="site"><div class="wrap"><div class="section-head"><span class="eyebrow">12</span><h2>Сайт, Telegram, история</h2></div><div class="card"><h3>Сайт сети</h3><ul class="pts"><li>dolina-rests.ru: «Сеть ресторанов кавказской кухни с армянским акцентом». Сделан на Tilda агентством horeca marketing, запущен 27.01.2025.</li><li>На сайте 5 точек «Долины», Seasons отдельным сайтом seasons-restaurant.ru (в подвале ссылка на tashir.ru).</li><li>Меню на сайте только разделами. Кнопка «Скачать меню» у Черёмушек ведёт на битую ссылку Яндекс Диска.</li><li>Видео в сторис Черёмушек: «Любая система имеет право на сбои: Яндекс не исключение. Актуальное меню всегда можно посмотреть на нашем сайте».</li></ul></div><div class="card"><h3>Telegram t.me/dolina_5165</h3><ul class="pts"><li>273 подписчика, создан 15.12.2023, около 120 постов. Последний пост 24.09.2026, с октября тишина.</li><li>С 15.04.2026 пишет про всю сеть, но Аминьевской и Коломны там нет.</li><li>Рубрики: «Стихия», «Где будут танцы», «Барев Дзес, это Москва», юмор про хинкали, опрос сотрудников.</li><li>Акции в канале: постное меню, новогоднее меню навынос от Гранта, завтраки с мая 2026 (сет 1 000 ₽), лимонад на лепестках роз к ассорти шашлыков, трансляции чемпионата мира 2026, стикеры с армянскими коврами («у каждого ресторана свой ковёр»).</li><li>Шеф-бармен сети Егор Серый, день рождения шефа Гранта 21 июля.</li></ul></div><div class="card"><h3>Ранняя история</h3><ul class="pts"><li>Статья fb.ru от 09.04.2017: «Долина Солнца» в ТРЦ РИО работает с начала 2016. Шеф Армен Балагёзян (раньше «Форбест» и «Капитан Флинт», совпадает с рассказом Гамлета про проект отца), интерьер Елена Чайковская («Инстудио»), шеф-бармен Никита Кунгурцев, своя пекарня. Цены 2017: харчо 450, шейка на мангале 400, Цезарь с креветками 550, чек 800-1 300.</li><li>Была ещё «Долина Солнца» на Ленинградском шоссе, 25 (ТРЦ РИО Ленинградка), сейчас закрыта.</li><li>Ресторанный комплекс DOM в Сочи (улица Несебрская, 1а) закрыт в мае 2026.</li><li>Прессы и интервью про Гамлета как ресторатора в интернете нет.</li></ul></div></div></section><section id="ideas"><div class="wrap"><div class="section-head"><span class="eyebrow">13</span><h2>Идеи для съёмки из сторис</h2><p class="slead">Что уже снимают гости и сам ресторан.</p></div><div class="card"><ul class="pts"><li>Туалет в коврах на Авеню: самое снимаемое гостями место.</li><li>Цепочка народного танца через весь зал, снимать изнутри цепочки.</li><li>Вынос торта: официанты стоят коридором, бенгальские огни.</li><li>Певец с микрофоном идёт к столам (Айказ, певица с розой).</li><li>Текстуры: тянущийся сыр хачапури, пар от хинкали и хаша, угли, вино в бокал.</li><li>Большой момент при всём зале: помолвка, фонарики телефонов, поздравление «от имени ресторана».</li><li>Фотозона открытия Авеню как «вход в Армению»: телега, килимы, пампасная трава, армянский алфавит.</li><li>Хаш как сезонный ритуал: чеснок, сухой лаваш, рюмка.</li><li>Готовые фразы гостей: «Будто на мгновение оказались в сердце Еревана», «Как у себя дома», «Где армяне там веселье», «у ребят либо круто и на высшем уровне либо никак».</li></ul></div></div></section><section id="questions"><div class="wrap"><div class="section-head"><span class="eyebrow">14</span><h2>Вопросы к Гамлету</h2><p class="slead">Где распаковка расходится с тем, что видно снаружи.</p></div><div class="card"><ul class="pts"><li><b>Селигерская ваша первая точка</b> (так он сказал в распаковке, вопрос 89), а открытие Авеню 17.05.2026. Первая в чём: первая, которую делали лично вы?</li><li><b>Авеню:</b> гости в зале с 29.04, официальное открытие 17.05, на сайте «~16.04». Был мягкий запуск?</li><li><b>Аминьевская:</b> почему из Seasons сделали «Долину», а Seasons на Ленинском оставили? Почему оставили шефа Бена и европейское меню?</li><li><b>«Ташир»:</b> все точки в их ТРЦ, коллаборация Seasons с @tashirestate. Это партнёрство? (только для понимания, партнёров не называем)</li><li><b>Аркадий Думикян:</b> концерты, его песня в промо, гость Дмитровки. Кто он вам? (семья вне кадра, только если сам захочет)</li><li><b>Коломна:</b> нет в Telegram, нет акций, актуальные 2021, принудительные 10%. Её развиваем или живёт сама?</li><li><b>Дмитровка:</b> 4,5 на Яндексе, «ледник», усталое помещение. Планы на ремонт? Мастер-классы и детские шоу ещё идут?</li><li><b>Музыка:</b> «пока не заплатишь, не поют», «громко». Политика или проблема? (готовая тема для «Разбора отзыва»)</li><li><b>Оплата:</b> в трёх точках просят часть счёта наличными или переводом. Он об этом знает? (не для кадра)</li><li><b>Отзывы:</b> у Seasons отзывы ровно раз в 4 дня, у Авеню 6 хвалебных за один день. Кто ведёт отзывы? (не для кадра)</li><li><b>Холодец на Аминьевской:</b> в ролике «не готовим», на сайте 690.</li><li><b>@kablahovaf</b> (10 отметок) и <b>@oxanatimokhina1306</b> (33 отметки): кто это, SMM?</li><li><b>Название «5165»:</b> высота Арарата? Кто придумал?</li><li><b>Сочи:</b> закрыт в мае, а на экранах Авеню крутится реклама DOM Сочи.</li><li><b>Telegram сети</b> молчит с сентября. Кто его вёл?</li><li><b>Seasons:</b> новогодней программы нет. Будет?</li></ul></div></div></section><footer class="closing"><div class="ornament">◆ ◆ ◆</div><p class="note" style="text-align:center">Малик Хашимов · продюсер · декабрь 2026</p></footer></main><a class="up" href="#top">↑ Разделы</a>
+<script>(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* появление блоков по мере прокрутки */
+  var targets = document.querySelectorAll('.rv, .viz, .rchart, .months, .resring, .pilot, .rlist li');
+  if (!('IntersectionObserver' in window) || reduce) {
+    targets.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+        var c = en.target.querySelector && en.target.querySelector('.count');
+        if (en.target.classList.contains('price') && c) countUp(c);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+  /* бегущая сумма */
+  function countUp(el) {
+    var to = +el.dataset.to, txt = el.textContent, suf = txt.replace(/[\d\s ]/g, '').trim(), t0 = null;
+    function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / 1600), v = Math.round(to * (1 - Math.pow(1 - p, 3)) / 1000) * 1000;
+      el.textContent = fmt(v) + ' ' + suf;
+      if (p < 1) requestAnimationFrame(step); else el.textContent = txt.replace(/ /g, ' ');
+    }
+    if (reduce) return;
+    requestAnimationFrame(step);
+  }
+  /* линия этапов, прогресс, вкладки */
+  var bar = document.querySelector('.progress i'), tls = document.querySelectorAll('.tl'), tabs = document.querySelectorAll('.tabs a');
+  var parts = [document.getElementById('brand'), document.getElementById('dolina')];
+  function onScroll() {
+    var h = document.documentElement, y = window.scrollY, vh = window.innerHeight;
+    bar.style.transform = 'scaleX(' + (y / Math.max(1, h.scrollHeight - vh)) + ')';
+    tls.forEach(function (tl) {
+      var r = tl.getBoundingClientRect(), p = (vh * 0.6 - r.top) / r.height;
+      tl.querySelector('.tl-line i').style.setProperty('--p', Math.max(0, Math.min(1, p)));
+      tl.querySelectorAll('.stage').forEach(function (s) {
+        s.classList.toggle('lit', s.getBoundingClientRect().top < vh * 0.6);
+      });
+    });
+    if (!parts[1]) return;
+    var cur = parts[1].getBoundingClientRect().top < vh * 0.4 ? 'dolina' : 'brand';
+    tabs.forEach(function (a) { a.classList.toggle('on', a.dataset.t === cur); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+})();
+/* без висячих строк: на последней строке абзаца — не меньше трёх слов */
+(function () {
+  var SEL = 'p, li, .gives, .chip, .rcard p, .sub, .lab, .slead, .pe, .pz';
+  var NBSP = '\u00a0';
+  function numbers() {
+    /* число не отрывается от следующего слова: «25 постов», «7 роликов» */
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      var pe = n.parentElement;
+      if (!pe || /^(SCRIPT|STYLE)$/.test(pe.tagName) || pe.closest('h1, h2, h3, .hero, svg')) continue;
+      var v = n.nodeValue.replace(/(\d) (?=[A-Za-zА-Яа-яЁё«%$])/g, '$1' + NBSP);
+      if (v !== n.nodeValue) n.nodeValue = v;
+    }
+  }
+  function texts(el) {
+    var out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) if (n.nodeValue.trim()) out.push(n);
+    return out;
+  }
+  function lastLine(el) {
+    /* сколько слов на последней строке */
+    var words = [];
+    texts(el).forEach(function (n) {
+      var re = /\S+/g, m;
+      while ((m = re.exec(n.nodeValue))) {
+        if (!/[0-9A-Za-zА-Яа-яЁё]/.test(m[0])) continue;
+        var r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+        var rs = r.getClientRects(); if (!rs.length) continue;
+        var b = rs[rs.length - 1]; words.push({ top: b.top, h: b.height });
+      }
+    });
+    if (words.length < 2) return 99;
+    var tops = [], counts = [];
+    words.forEach(function (w) {
+      var j = tops.length - 1;
+      if (j >= 0 && Math.abs(tops[j] - w.top) < w.h * 0.5) counts[j]++; else { tops.push(w.top); counts.push(1); }
+    });
+    lastLine.prev = counts.length > 1 ? counts[counts.length - 2] : 99;
+    return counts.length < 2 ? 99 : counts[counts.length - 1];
+  }
+  function glueOne(el) {
+    /* последний обычный пробел, после которого уже есть текст, — в неразрывный */
+    var ns = texts(el), seen = false;
+    for (var i = ns.length - 1; i >= 0; i--) {
+      var t = ns[i].nodeValue;
+      for (var j = t.length - 1; j >= 0; j--) {
+        var c = t.charAt(j);
+        if (c === ' ' && seen) { var old = t; ns[i].nodeValue = t.slice(0, j) + NBSP + t.slice(j + 1); return function () { ns[i].nodeValue = old; }; }
+        if (/\S/.test(c) && c !== NBSP) seen = true;
+      }
+    }
+    return null;
+  }
+  function overflows(el) {
+    var box = el.getBoundingClientRect(), bad = false;
+    texts(el).forEach(function (n) {
+      var r = document.createRange(); r.selectNodeContents(n);
+      [].forEach.call(r.getClientRects(), function (q) { if (q.right > box.right + 1 || q.left < box.left - 1) bad = true; });
+    });
+    return bad;
+  }
+  function fix() {
+    /* последняя и предпоследняя строки — не меньше двух слов */
+    document.querySelectorAll(SEL).forEach(function (el) {
+      if (el.querySelector('br') || el.closest('svg')) return;
+      var words = el.textContent.trim().split(/\s+/).length;
+      if (words < 4) return;
+      var undos = [], last = lastLine(el), prev = lastLine.prev;
+      for (var step = 0; step < 5 && (last < 2 || prev < 2) && last !== 99; step++) {
+        var undo = glueOne(el);
+        if (!undo) break;
+        undos.push(undo);
+        if (overflows(el)) { break; }
+        last = lastLine(el); prev = lastLine.prev;
+      }
+      if (overflows(el) || (last !== 99 && (last < 2 || prev < 2))) {
+        while (undos.length) undos.pop()();
+        /* склейка не помогла — выравниваем строки по длине */
+        el.style.textWrap = 'balance';
+        if (lastLine(el) < 2) el.style.textWrap = '';
+      }
+    });
+  }
+  function heads() {
+    /* в заголовке последнее слово не остаётся одно, если пара влезает */
+    document.querySelectorAll('h1, h2, h3, h4').forEach(function (el) {
+      if (el.textContent.trim().split(/\s+/).length < 3 || lastLine(el) !== 1) return;
+      var undo = glueOne(el);
+      if (undo && (overflows(el) || lastLine(el) === 99)) undo();
+    });
+  }
+  function hyph() {
+    /* слова через дефис не рвутся по дефису: «инфлюенс-маркетинг», «бизнес-целями» */
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, list = [];
+    while ((n = w.nextNode())) {
+      var pe = n.parentElement;
+      if (!pe || /^(SCRIPT|STYLE)$/.test(pe.tagName) || pe.closest('svg, .nw')) continue;
+      if (/[0-9A-Za-zА-Яа-яЁё]-[0-9A-Za-zА-Яа-яЁё]/.test(n.nodeValue)) list.push(n);
+    }
+    list.forEach(function (n) {
+      var parts = n.nodeValue.split(/([^\s ]*[0-9A-Za-zА-Яа-яЁё]-[0-9A-Za-zА-Яа-яЁё][^\s ]*)/), f = document.createDocumentFragment();
+      parts.forEach(function (p, i) {
+        if (!p) return;
+        if (i % 2) { var s = document.createElement('span'); s.className = 'nw'; s.textContent = p; f.appendChild(s); }
+        else f.appendChild(document.createTextNode(p));
+      });
+      n.parentNode.replaceChild(f, n);
+    });
+  }
+  function run() { hyph(); numbers(); heads(); fix(); }
+  if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { heads(); fix(); }, 200); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { heads(); fix(); });
+})();
+</script>
+<script>
+/* без висячих строк: на последней строке абзаца — не меньше трёх слов */
+(function () {
+  var SEL = 'p, li, dd, td, .qx, .slead';
+  var NBSP = '\u00a0';
+  function numbers() {
+    /* число не отрывается от следующего слова: «25 постов», «7 роликов» */
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      var pe = n.parentElement;
+      if (!pe || /^(SCRIPT|STYLE)$/.test(pe.tagName) || pe.closest('h1, h2, h3, .timeline-title, .hero')) continue;
+      var v = n.nodeValue.replace(/(\d) (?=[A-Za-zА-Яа-яЁё«%$])/g, '$1' + NBSP);
+      if (v !== n.nodeValue) n.nodeValue = v;
+    }
+  }
+  function texts(el) {
+    var out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) if (n.nodeValue.trim()) out.push(n);
+    return out;
+  }
+  function lastLine(el) {
+    /* сколько слов на последней строке */
+    var words = [];
+    texts(el).forEach(function (n) {
+      var re = /\S+/g, m;
+      while ((m = re.exec(n.nodeValue))) {
+        if (!/[0-9A-Za-zА-Яа-яЁё]/.test(m[0])) continue;
+        var r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+        var rs = r.getClientRects(); if (!rs.length) continue;
+        var b = rs[rs.length - 1]; words.push({ top: b.top, h: b.height });
+      }
+    });
+    if (words.length < 2) return 99;
+    var tops = [], counts = [];
+    words.forEach(function (w) {
+      var j = tops.length - 1;
+      if (j >= 0 && Math.abs(tops[j] - w.top) < w.h * 0.5) counts[j]++; else { tops.push(w.top); counts.push(1); }
+    });
+    lastLine.prev = counts.length > 1 ? counts[counts.length - 2] : 99;
+    return counts.length < 2 ? 99 : counts[counts.length - 1];
+  }
+  function glueOne(el) {
+    /* последний обычный пробел, после которого уже есть текст, — в неразрывный */
+    var ns = texts(el), seen = false;
+    for (var i = ns.length - 1; i >= 0; i--) {
+      var t = ns[i].nodeValue;
+      for (var j = t.length - 1; j >= 0; j--) {
+        var c = t.charAt(j);
+        if (c === ' ' && seen) { var old = t; ns[i].nodeValue = t.slice(0, j) + NBSP + t.slice(j + 1); return function () { ns[i].nodeValue = old; }; }
+        if (/\S/.test(c) && c !== NBSP) seen = true;
+      }
+    }
+    return null;
+  }
+  function overflows(el) {
+    var box = el.getBoundingClientRect(), bad = false;
+    texts(el).forEach(function (n) {
+      var r = document.createRange(); r.selectNodeContents(n);
+      [].forEach.call(r.getClientRects(), function (q) { if (q.right > box.right + 1 || q.left < box.left - 1) bad = true; });
+    });
+    return bad;
+  }
+  function fix() {
+    document.querySelectorAll(SEL).forEach(function (el) {
+      if (el.querySelector('br') || el.closest('.timeline-title, .marquee')) return;
+      var words = el.textContent.trim().split(/\s+/).length;
+      if (words < 4) return;
+      for (var step = 0; step < 4 && lastLine(el) <= 2; step++) {
+        var undo = glueOne(el);
+        if (!undo) break;
+        if (overflows(el)) { undo(); break; }
+        lastLine(el);
+        if (lastLine.prev <= 1) { undo(); break; }  /* не оставлять одно слово строкой выше */
+      }
+    });
+  }
+  function heads() {
+    /* в заголовке последнее слово не остаётся одно, если пара влезает */
+    document.querySelectorAll('h1, h2, h3, h4').forEach(function (el) {
+      if (el.textContent.trim().split(/\s+/).length < 3 || lastLine(el) !== 1) return;
+      var undo = glueOne(el);
+      if (undo && (overflows(el) || lastLine(el) === 99)) undo();
+    });
+  }
+  function run() { numbers(); heads(); fix(); }
+  if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { heads(); fix(); }, 200); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { heads(); fix(); });
+})();
+</script></body></html>
